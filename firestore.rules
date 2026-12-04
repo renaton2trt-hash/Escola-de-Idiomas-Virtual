@@ -1,0 +1,905 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — SAlemanyReyes (LinguaViva)
+// ===============================================================
+//
+// Platform: SAlemanyReyes Language Course Management Platform
+// Database: Cloud Firestore (Standard edition, (default))
+// Access Model:
+//   - Administrative Workspace: Authenticated via Google Sign-In
+//     with verified email (request.auth.token.email_verified == true).
+//   - Public Self-Enrollment & Scheduling Portal:
+//     - Unauthenticated visitors can read `plans`, `settings/checkout`,
+//       `public_teachers` (sanitized, zero PII), `busy_slots` (anonymous, zero PII),
+//       and `preview_lessons` (recorded 2-minute lesson previews, zero PII).
+//     - Unauthenticated visitors can create `enrollments`, `schedule_requests`,
+//       and `payment_locks` (SHA-256 keyed, zero PII, immutable duplicate-payment lock)
+//       with strict anti-fraud constraints, and can NEVER read/update/delete them.
+//
+// Bootstrap Root Administrators:
+//   - 'renato.n2.trt@gmail.com'     (Proprietário - immutable role/status, non-deletable)
+//   - 'alemanyjrsamuel@gmail.com'   (Administrador)
+//
+// Additional Administrators:
+//   - Any authenticated user with verified email whose lowercase email exists
+//     as document /admins/{email} with status == 'ativo'.
+//
+// Collection: admins
+// Document ID: {adminEmail} (lowercase email address, matches data.email)
+// Fields:
+//   - name: string (required, 1..120 chars)
+//   - email: string (required, valid email, <= 160 chars, must equal adminEmail, immutable)
+//   - role: string (required, enum: 'Proprietário' | 'Administrador' | 'Coordenador')
+//   - status: string (required, enum: 'ativo' | 'inativo')
+//   - avatarColor: string (optional, <= 30 chars)
+//   - createdAt: string (optional, <= 40 chars, immutable once set)
+//
+// Collection: teachers
+// Document ID: {teacherId}
+// Fields:
+//   - name: string (required, 1..120 chars)
+//   - email: string (optional, empty or valid email <= 160 chars)
+//   - phone: string (optional, <= 40 chars)
+//   - languages: list (required, 1..15 items)
+//   - specialty: string (optional, <= 160 chars)
+//   - hourlyRate: number (required, 0..10000)
+//   - availability: list (optional, 0..7 items)
+//   - hoursRange: string (optional, <= 60 chars)
+//   - bio: string (optional, <= 1000 chars)
+//   - status: string (required, enum: 'ativo' | 'inativo')
+//   - avatarColor: string (optional, <= 30 chars)
+//   - createdAt: string (optional, <= 40 chars, immutable once set)
+//
+// Collection: students
+// Document ID: {studentId}
+// Fields:
+//   - name: string (required, 1..120 chars)
+//   - email: string (optional, empty or valid email <= 160 chars)
+//   - phone: string (optional, <= 40 chars)
+//   - language: string (required, 1..60 chars)
+//   - level: string (required, enum: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2')
+//   - plan: string (optional, <= 60 chars)
+//   - goal: string (optional, <= 500 chars)
+//   - notes: string (optional, <= 2000 chars)
+//   - status: string (required, enum: 'ativo' | 'inativo')
+//   - avatarColor: string (optional, <= 30 chars)
+//   - createdAt: string (optional, <= 40 chars, immutable once set)
+//
+// Collection: lessons
+// Document ID: {lessonId}
+// Fields:
+//   - title: string (required, 1..200 chars)
+//   - teacherId: string (required, 1..100 chars)
+//   - studentId: string (required, 1..100 chars)
+//   - language: string (required, 1..60 chars)
+//   - date: string (required, exact 10 chars, format YYYY-MM-DD)
+//   - time: string (required, exact 5 chars, format HH:MM)
+//   - duration: number (required, 15..360 minutes)
+//   - platform: string (optional, <= 60 chars)
+//   - roomCode: string (optional, <= 40 chars)
+//   - meetingUrl: string (optional, empty or http(s):// URL <= 500 chars)
+//   - status: string (required, enum: 'agendada' | 'em_andamento' | 'concluida' | 'cancelada')
+//   - notes: string (optional, <= 4000 chars)
+//   - vocabulary: list (optional, 0..100 items)
+//   - createdAt: string (optional, <= 40 chars, immutable once set)
+//
+// Collection: plans (Public read, Admin write)
+// Document ID: {planId}
+// Fields:
+//   - name: string (required, 1..120 chars)
+//   - price: number (required, 1..50000)
+//   - billingCycle: string (required, <= 40 chars, e.g. 'Mensal', 'Trimestral', 'Avulso')
+//   - sessionsCount: number (required, 1..100)
+//   - sessionDuration: number (required, 15..240)
+//   - description: string (optional, <= 600 chars)
+//   - features: list (optional, 0..12 items)
+//   - checkoutUrl: string (optional, empty or https:// URL <= 600 chars)
+//   - featured: bool (required)
+//   - active: bool (required)
+//   - createdAt: string (optional, <= 40 chars, immutable once set)
+//
+// Collection: settings
+// Document ID: 'checkout' (Public read, Admin create/update, no delete)
+// Fields:
+//   - pixKey: string (optional, <= 140 chars)
+//   - pixMerchantName: string (optional, <= 80 chars)
+//   - pixMerchantCity: string (optional, <= 60 chars)
+//   - whatsapp: string (optional, <= 30 chars)
+//   - paymentInstructions: string (optional, <= 1000 chars)
+//   - cnpj: string (optional, <= 30 chars, institutional CNPJ or empty)
+//   - legalName: string (optional, <= 120 chars, Razão Social / professional name)
+//   - supportEmail: string (optional, empty or valid institutional support email <= 160 chars)
+//   - updatedAt: string (optional, <= 40 chars)
+//
+// Document ID: 'automation' (Strictly Admin-only read/create/update, no delete — contains webhookUrl & secret)
+// Fields:
+//   - enabled: bool (required)
+//   - webhookUrl: string (optional, empty or https:// URL <= 600 chars)
+//   - secret: string (optional, <= 120 chars)
+//   - sendEmail: bool (required)
+//   - sendWhatsapp: bool (required)
+//   - ccSchoolEmail: bool (required)
+//   - fileFormat: string (required, enum: 'pdf_and_jpeg' | 'pdf' | 'jpeg')
+//   - updatedAt: string (optional, <= 40 chars)
+//
+// Collection: enrollments (Public create with anti-fraud lock; Admin-only read/update/delete)
+// Document ID: {enrollmentId}
+// Fields:
+//   - protocol: string (required, 4..40 chars, immutable on update)
+//   - name: string (required, 2..120 chars)
+//   - email: string (required, valid email, 5..160 chars)
+//   - phone: string (required, 6..40 chars)
+//   - language: string (required, 2..60 chars)
+//   - level: string (required, enum: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2')
+//   - preferredSchedule: string (optional, <= 120 chars)
+//   - goal: string (optional, <= 500 chars)
+//   - planId: string (required, 1..80 chars)
+//   - planName: string (required, 1..120 chars)
+//   - planPrice: number (required, 0..50000)
+//   - sessionsCount: number (required, 1..100)
+//   - sessionDuration: number (required, 15..240)
+//   - paymentMethod: string (required, enum: 'checkout_link' | 'pix' | 'a_definir')
+//   - paymentStatus: string (required; create locked to 'aguardando_pagamento'; update enum: 'aguardando_pagamento' | 'pago' | 'cancelado')
+//   - approvalStatus: string (required; create locked to 'pendente'; update enum: 'pendente' | 'aprovada' | 'recusada')
+//   - studentId: string (required; create locked to ''; update <= 100 chars)
+//   - createdAt: string (required, 1..40 chars, immutable on update)
+//
+// Collection: access_logs (Immutable / append-only audit & access log)
+// Document ID: {logId}
+// Access: Admin-only read; authenticated verified-email create (non-admin locked to 'LOGIN_NEGADO'); update/delete strictly forbidden
+// Fields:
+//   - eventType: string (required; admin enum incl. 'AGENDAMENTO_APROVADO', 'COMPROVANTE_ENVIADO_AUTO', 'ALTERACAO_AUTOMACAO' or non-admin 'LOGIN_NEGADO')
+//   - actorEmail: string (required, <= 160 chars, must equal authEmail())
+//   - actorName: string (required, <= 120 chars)
+//   - summary: string (required, 1..300 chars)
+//   - details: string (required, <= 600 chars, may be empty)
+//   - userAgent: string (required, <= 260 chars)
+//   - createdAt: string (required, 1..40 chars, ISO timestamp)
+//
+// Collection: public_teachers (Public sanitized teacher catalog — ZERO PII; Admin write)
+// Document ID: {teacherId}
+// Fields:
+//   - name: string (required, 1..120 chars)
+//   - languages: list (required, 1..15 items)
+//   - specialty: string (optional, <= 160 chars)
+//   - availability: list (optional, 0..7 items)
+//   - hoursRange: string (optional, <= 60 chars)
+//   - avatarColor: string (optional, <= 30 chars)
+//   - active: bool (required)
+//   - updatedAt: string (optional, <= 40 chars)
+//
+// Collection: busy_slots (Public anonymous occupied slots — ZERO PII; Admin write)
+// Document ID: {slotId}
+// Fields:
+//   - teacherId: string (required, 1..100 chars)
+//   - date: string (required, exact 10 chars, format YYYY-MM-DD)
+//   - time: string (required, exact 5 chars, format HH:MM)
+//   - duration: number (required, 15..360 minutes)
+//   - updatedAt: string (optional, <= 40 chars)
+//
+// Collection: schedule_requests (Public create with anti-fraud lock; Admin-only read/update/delete)
+// Document ID: {requestId}
+// Fields:
+//   - protocol: string (required, 4..40 chars, immutable on update)
+//   - studentName: string (required, 2..120 chars)
+//   - studentEmail: string (required, valid email, 5..160 chars)
+//   - studentPhone: string (required, 6..40 chars)
+//   - language: string (required, 2..60 chars)
+//   - level: string (required, enum: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2')
+//   - teacherId: string (required, 1..100 chars)
+//   - teacherName: string (required, 1..120 chars)
+//   - topic: string (required, <= 200 chars, may be empty)
+//   - slots: list (required, 1..10 slot maps/items)
+//   - notes: string (required, <= 1000 chars, may be empty)
+//   - status: string (required; create locked to 'pendente'; update enum: 'pendente' | 'aprovada' | 'recusada')
+//   - lessonIds: list (required; create locked to empty list []; update <= 20 items)
+//   - createdAt: string (required, 1..40 chars, immutable on update)
+//
+// Collection: preview_lessons (Public recorded 2-minute lesson previews — ZERO PII; Admin write)
+// Document ID: {previewId}
+// Fields:
+//   - title: string (required, 1..160 chars)
+//   - language: string (required, 1..60 chars)
+//   - level: string (optional, <= 20 chars, e.g. 'A1'..'C2' | 'Todos')
+//   - teacherName: string (optional, <= 120 chars)
+//   - videoUrl: string (required, > 8 and <= 600 chars, must start with https://)
+//   - description: string (optional, <= 500 chars)
+//   - recordedDate: string (optional, empty or YYYY-MM-DD)
+//   - previewLimitSeconds: number (required, 15..600 seconds; default 120 = 2 min)
+//   - active: bool (required)
+//   - createdAt: string (optional, <= 40 chars, immutable once set)
+//
+// Collection: payment_locks (Database-level duplicate enrollment/payment lock — ZERO PII)
+// Document ID: {lockKey} (64-char lowercase SHA-256 hex of email + planId + YYYY-MM-DD)
+// Access: Public create only (fails natively if lockKey already exists); Admin-only read/delete; update strictly denied
+// Fields:
+//   - protocol: string (required, 4..30 chars, e.g. 'SR-XXXXXX')
+//   - planId: string (required, 1..120 chars)
+//   - createdDate: string (required, exact 10 chars, format YYYY-MM-DD)
+//   - createdAt: string (required, 1..40 chars)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Authentication & Authorization Helper Functions
+    // ===============================================================
+
+    // Require verified Google Sign-In authentication with email present
+    function isAuthenticated() {
+      return request.auth != null &&
+        request.auth.token.email is string &&
+        request.auth.token.email.size() > 0 &&
+        request.auth.token.email_verified == true;
+    }
+
+    // Normalized lowercase email from trusted Auth token
+    function authEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    // Pre-authorized bootstrap root administrators
+    function isBootstrapAdmin() {
+      return isAuthenticated() &&
+        authEmail() in [
+          'renato.n2.trt@gmail.com',
+          'alemanyjrsamuel@gmail.com'
+        ];
+    }
+
+    // Active administrator registered in /admins/{email}
+    function isRegisteredActiveAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/admins/$(authEmail())) &&
+        get(/databases/$(database)/documents/admins/$(authEmail())).data.status == 'ativo';
+    }
+
+    // Unified administrator authorization check
+    function isAdmin() {
+      return isBootstrapAdmin() || isRegisteredActiveAdmin();
+    }
+
+    // ===============================================================
+    // Generic Validation Helper Functions
+    // ===============================================================
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isCreatedAtUnchanged() {
+      return !('createdAt' in resource.data) ||
+        (('createdAt' in request.resource.data) &&
+         request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    function isStringInRange(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 3 &&
+        email.size() <= 160 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidOptionalEmail(data, field) {
+      return !(field in data) ||
+        (data[field] is string &&
+         data[field].size() <= 160 &&
+         (data[field].size() == 0 || isValidEmail(data[field])));
+    }
+
+    function isValidOptionalMeetingUrl(data, field) {
+      return !(field in data) ||
+        (data[field] is string &&
+         data[field].size() <= 500 &&
+         (data[field].size() == 0 || data[field].matches("^https?://.*")));
+    }
+
+    function isValidOptionalHttpsUrl(data, field, maxLen) {
+      return !(field in data) ||
+        (data[field] is string &&
+         data[field].size() <= maxLen &&
+         (data[field].size() == 0 || data[field].matches("^https://.*")));
+    }
+
+    function isValidRequiredHttpsUrl(val, maxLen) {
+      return val is string &&
+        val.size() > 8 &&
+        val.size() <= maxLen &&
+        val.matches("^https://.*");
+    }
+
+    function isValidDateYMD(dateStr) {
+      return dateStr is string &&
+        dateStr.size() == 10 &&
+        dateStr.matches("^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$");
+    }
+
+    function isValidOptionalDateYMD(data, field) {
+      return !(field in data) ||
+        (data[field] is string &&
+         (data[field].size() == 0 || isValidDateYMD(data[field])));
+    }
+
+    function isValidTimeHM(timeStr) {
+      return timeStr is string &&
+        timeStr.size() == 5 &&
+        timeStr.matches("^([01]\\d|2[0-3]):[0-5]\\d$");
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // ===============================================================
+
+    function isOwnerAccountProtected(adminEmail, data) {
+      return adminEmail != 'renato.n2.trt@gmail.com' ||
+        (data.role == 'Proprietário' && data.status == 'ativo');
+    }
+
+    function isValidAdmin(data, adminEmail) {
+      return hasOnlyAllowedFields([
+          'name', 'email', 'role', 'status', 'avatarColor', 'createdAt'
+        ]) &&
+        hasRequiredFields(['name', 'email', 'role', 'status']) &&
+        isValidEmail(adminEmail) &&
+        adminEmail == adminEmail.lower() &&
+        isNonEmptyString(data.name, 120) &&
+        data.email is string &&
+        data.email == adminEmail &&
+        data.role in ['Proprietário', 'Administrador', 'Coordenador'] &&
+        data.status in ['ativo', 'inativo'] &&
+        isOptionalString(data, 'avatarColor', 30) &&
+        isOptionalString(data, 'createdAt', 40) &&
+        isOwnerAccountProtected(adminEmail, data);
+    }
+
+    function isValidTeacher(data) {
+      return hasOnlyAllowedFields([
+          'name', 'email', 'phone', 'languages', 'specialty', 'hourlyRate',
+          'availability', 'hoursRange', 'bio', 'status', 'avatarColor', 'createdAt'
+        ]) &&
+        hasRequiredFields(['name', 'languages', 'hourlyRate', 'status']) &&
+        isNonEmptyString(data.name, 120) &&
+        isValidOptionalEmail(data, 'email') &&
+        isOptionalString(data, 'phone', 40) &&
+        data.languages is list &&
+        data.languages.size() >= 1 &&
+        data.languages.size() <= 15 &&
+        data.languages[0] is string &&
+        data.languages[0].size() > 0 &&
+        data.languages[0].size() <= 60 &&
+        isOptionalString(data, 'specialty', 160) &&
+        data.hourlyRate is number &&
+        data.hourlyRate >= 0 &&
+        data.hourlyRate <= 10000 &&
+        (!('availability' in data) ||
+          (data.availability is list && data.availability.size() <= 7)) &&
+        isOptionalString(data, 'hoursRange', 60) &&
+        isOptionalString(data, 'bio', 1000) &&
+        data.status in ['ativo', 'inativo'] &&
+        isOptionalString(data, 'avatarColor', 30) &&
+        isOptionalString(data, 'createdAt', 40);
+    }
+
+    function isValidStudent(data) {
+      return hasOnlyAllowedFields([
+          'name', 'email', 'phone', 'language', 'level', 'plan',
+          'goal', 'notes', 'status', 'avatarColor', 'createdAt'
+        ]) &&
+        hasRequiredFields(['name', 'language', 'level', 'status']) &&
+        isNonEmptyString(data.name, 120) &&
+        isValidOptionalEmail(data, 'email') &&
+        isOptionalString(data, 'phone', 40) &&
+        isNonEmptyString(data.language, 60) &&
+        data.level in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] &&
+        isOptionalString(data, 'plan', 60) &&
+        isOptionalString(data, 'goal', 500) &&
+        isOptionalString(data, 'notes', 2000) &&
+        data.status in ['ativo', 'inativo'] &&
+        isOptionalString(data, 'avatarColor', 30) &&
+        isOptionalString(data, 'createdAt', 40);
+    }
+
+    function isValidLesson(data) {
+      return hasOnlyAllowedFields([
+          'title', 'teacherId', 'studentId', 'language', 'date', 'time',
+          'duration', 'platform', 'roomCode', 'meetingUrl', 'status',
+          'notes', 'vocabulary', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'title', 'teacherId', 'studentId', 'language',
+          'date', 'time', 'duration', 'status'
+        ]) &&
+        isNonEmptyString(data.title, 200) &&
+        isNonEmptyString(data.teacherId, 100) &&
+        isNonEmptyString(data.studentId, 100) &&
+        isNonEmptyString(data.language, 60) &&
+        isValidDateYMD(data.date) &&
+        isValidTimeHM(data.time) &&
+        data.duration is number &&
+        data.duration >= 15 &&
+        data.duration <= 360 &&
+        isOptionalString(data, 'platform', 60) &&
+        isOptionalString(data, 'roomCode', 40) &&
+        isValidOptionalMeetingUrl(data, 'meetingUrl') &&
+        data.status in ['agendada', 'em_andamento', 'concluida', 'cancelada'] &&
+        isOptionalString(data, 'notes', 4000) &&
+        (!('vocabulary' in data) ||
+          (data.vocabulary is list && data.vocabulary.size() <= 100)) &&
+        isOptionalString(data, 'createdAt', 40);
+    }
+
+    function isValidPlan(data) {
+      return hasOnlyAllowedFields([
+          'name', 'price', 'billingCycle', 'sessionsCount', 'sessionDuration',
+          'description', 'features', 'checkoutUrl', 'featured', 'active', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'name', 'price', 'billingCycle', 'sessionsCount', 'sessionDuration',
+          'featured', 'active'
+        ]) &&
+        isNonEmptyString(data.name, 120) &&
+        data.price is number &&
+        data.price >= 1 &&
+        data.price <= 50000 &&
+        data.billingCycle is string &&
+        data.billingCycle.size() <= 40 &&
+        data.sessionsCount is number &&
+        data.sessionsCount >= 1 &&
+        data.sessionsCount <= 100 &&
+        data.sessionDuration is number &&
+        data.sessionDuration >= 15 &&
+        data.sessionDuration <= 240 &&
+        isOptionalString(data, 'description', 600) &&
+        (!('features' in data) ||
+          (data.features is list &&
+           data.features.size() <= 12 &&
+           (data.features.size() == 0 ||
+            (data.features[0] is string && data.features[0].size() <= 200)))) &&
+        isValidOptionalHttpsUrl(data, 'checkoutUrl', 600) &&
+        data.featured is bool &&
+        data.active is bool &&
+        isOptionalString(data, 'createdAt', 40);
+    }
+
+    function isValidCheckoutSettings(data) {
+      return hasOnlyAllowedFields([
+          'pixKey', 'pixMerchantName', 'pixMerchantCity',
+          'whatsapp', 'paymentInstructions', 'cnpj',
+          'legalName', 'supportEmail', 'updatedAt'
+        ]) &&
+        isOptionalString(data, 'pixKey', 140) &&
+        isOptionalString(data, 'pixMerchantName', 80) &&
+        isOptionalString(data, 'pixMerchantCity', 60) &&
+        isOptionalString(data, 'whatsapp', 30) &&
+        isOptionalString(data, 'paymentInstructions', 1000) &&
+        isOptionalString(data, 'cnpj', 30) &&
+        isOptionalString(data, 'legalName', 120) &&
+        isValidOptionalEmail(data, 'supportEmail') &&
+        isOptionalString(data, 'updatedAt', 40);
+    }
+
+    function isValidAutomationSettings(data) {
+      return hasOnlyAllowedFields([
+          'enabled', 'webhookUrl', 'secret', 'sendEmail',
+          'sendWhatsapp', 'ccSchoolEmail', 'fileFormat', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'enabled', 'sendEmail', 'sendWhatsapp', 'ccSchoolEmail', 'fileFormat'
+        ]) &&
+        data.enabled is bool &&
+        isValidOptionalHttpsUrl(data, 'webhookUrl', 600) &&
+        isOptionalString(data, 'secret', 120) &&
+        data.sendEmail is bool &&
+        data.sendWhatsapp is bool &&
+        data.ccSchoolEmail is bool &&
+        data.fileFormat is string &&
+        data.fileFormat in ['pdf_and_jpeg', 'pdf', 'jpeg'] &&
+        isOptionalString(data, 'updatedAt', 40);
+    }
+
+    function isValidEnrollmentBase(data) {
+      return hasOnlyAllowedFields([
+          'protocol', 'name', 'email', 'phone', 'language', 'level',
+          'preferredSchedule', 'goal', 'planId', 'planName', 'planPrice',
+          'sessionsCount', 'sessionDuration', 'paymentMethod',
+          'paymentStatus', 'approvalStatus', 'studentId', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'protocol', 'name', 'email', 'phone', 'language', 'level',
+          'planId', 'planName', 'planPrice', 'sessionsCount', 'sessionDuration',
+          'paymentMethod', 'paymentStatus', 'approvalStatus', 'studentId', 'createdAt'
+        ]) &&
+        isStringInRange(data.protocol, 4, 40) &&
+        isStringInRange(data.name, 2, 120) &&
+        isStringInRange(data.email, 5, 160) &&
+        isValidEmail(data.email) &&
+        isStringInRange(data.phone, 6, 40) &&
+        isStringInRange(data.language, 2, 60) &&
+        data.level in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] &&
+        isOptionalString(data, 'preferredSchedule', 120) &&
+        isOptionalString(data, 'goal', 500) &&
+        isNonEmptyString(data.planId, 80) &&
+        isNonEmptyString(data.planName, 120) &&
+        data.planPrice is number &&
+        data.planPrice >= 0 &&
+        data.planPrice <= 50000 &&
+        data.sessionsCount is number &&
+        data.sessionsCount >= 1 &&
+        data.sessionsCount <= 100 &&
+        data.sessionDuration is number &&
+        data.sessionDuration >= 15 &&
+        data.sessionDuration <= 240 &&
+        data.paymentMethod in ['checkout_link', 'pix', 'a_definir'] &&
+        isNonEmptyString(data.createdAt, 40);
+    }
+
+    // Strict anti-fraud create validation for public self-enrollment
+    function isValidEnrollmentCreate(data) {
+      return isValidEnrollmentBase(data) &&
+        data.paymentStatus == 'aguardando_pagamento' &&
+        data.approvalStatus == 'pendente' &&
+        data.studentId == '';
+    }
+
+    // Admin update validation for enrollment lifecycle management
+    function isValidEnrollmentUpdate(data) {
+      return isValidEnrollmentBase(data) &&
+        data.paymentStatus in ['aguardando_pagamento', 'pago', 'cancelado'] &&
+        data.approvalStatus in ['pendente', 'aprovada', 'recusada'] &&
+        data.studentId is string &&
+        data.studentId.size() <= 100;
+    }
+
+    // Strict create validation for immutable audit & access logs
+    function isValidAccessLog(data) {
+      return hasOnlyAllowedFields([
+          'eventType', 'actorEmail', 'actorName', 'summary',
+          'details', 'userAgent', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'eventType', 'actorEmail', 'actorName', 'summary',
+          'details', 'userAgent', 'createdAt'
+        ]) &&
+        data.eventType is string &&
+        (isAdmin()
+          ? data.eventType in [
+              'LOGIN_ADMIN',
+              'LOGOUT_ADMIN',
+              'ALTERACAO_PIX_CHECKOUT',
+              'ALTERACAO_AUTOMACAO',
+              'CRIACAO_PLANO',
+              'ALTERACAO_PLANO',
+              'EXCLUSAO_PLANO',
+              'PAGAMENTO_CONFIRMADO',
+              'MATRICULA_APROVADA',
+              'COMPROVANTE_ENVIADO_AUTO',
+              'AGENDAMENTO_APROVADO',
+              'ADMIN_ADICIONADO',
+              'ADMIN_EDITADO',
+              'ADMIN_REMOVIDO'
+            ]
+          : data.eventType == 'LOGIN_NEGADO') &&
+        data.actorEmail is string &&
+        data.actorEmail.size() > 0 &&
+        data.actorEmail.size() <= 160 &&
+        data.actorEmail == authEmail() &&
+        data.actorName is string &&
+        data.actorName.size() <= 120 &&
+        isNonEmptyString(data.summary, 300) &&
+        data.details is string &&
+        data.details.size() <= 600 &&
+        data.userAgent is string &&
+        data.userAgent.size() <= 260 &&
+        isNonEmptyString(data.createdAt, 40);
+    }
+
+    // Public sanitized teacher catalog validator (ZERO PII)
+    function isValidPublicTeacher(data) {
+      return hasOnlyAllowedFields([
+          'name', 'languages', 'specialty', 'availability',
+          'hoursRange', 'avatarColor', 'active', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['name', 'languages', 'active']) &&
+        isNonEmptyString(data.name, 120) &&
+        data.languages is list &&
+        data.languages.size() >= 1 &&
+        data.languages.size() <= 15 &&
+        data.languages[0] is string &&
+        data.languages[0].size() > 0 &&
+        data.languages[0].size() <= 60 &&
+        isOptionalString(data, 'specialty', 160) &&
+        (!('availability' in data) ||
+          (data.availability is list &&
+           data.availability.size() <= 7 &&
+           (data.availability.size() == 0 ||
+            (data.availability[0] is string && data.availability[0].size() <= 20)))) &&
+        isOptionalString(data, 'hoursRange', 60) &&
+        isOptionalString(data, 'avatarColor', 30) &&
+        data.active is bool &&
+        isOptionalString(data, 'updatedAt', 40);
+    }
+
+    // Anonymous busy slot validator (ZERO PII)
+    function isValidBusySlot(data) {
+      return hasOnlyAllowedFields([
+          'teacherId', 'date', 'time', 'duration', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['teacherId', 'date', 'time', 'duration']) &&
+        isNonEmptyString(data.teacherId, 100) &&
+        isValidDateYMD(data.date) &&
+        isValidTimeHM(data.time) &&
+        data.duration is number &&
+        data.duration >= 15 &&
+        data.duration <= 360 &&
+        isOptionalString(data, 'updatedAt', 40);
+    }
+
+    // Student schedule request base schema validator
+    function isValidScheduleRequestBase(data) {
+      return hasOnlyAllowedFields([
+          'protocol', 'studentName', 'studentEmail', 'studentPhone',
+          'language', 'level', 'teacherId', 'teacherName', 'topic',
+          'slots', 'notes', 'status', 'lessonIds', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'protocol', 'studentName', 'studentEmail', 'studentPhone',
+          'language', 'level', 'teacherId', 'teacherName', 'topic',
+          'slots', 'notes', 'status', 'lessonIds', 'createdAt'
+        ]) &&
+        isStringInRange(data.protocol, 4, 40) &&
+        isStringInRange(data.studentName, 2, 120) &&
+        isStringInRange(data.studentEmail, 5, 160) &&
+        isValidEmail(data.studentEmail) &&
+        isStringInRange(data.studentPhone, 6, 40) &&
+        isStringInRange(data.language, 2, 60) &&
+        data.level in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] &&
+        isNonEmptyString(data.teacherId, 100) &&
+        isNonEmptyString(data.teacherName, 120) &&
+        data.topic is string &&
+        data.topic.size() <= 200 &&
+        data.slots is list &&
+        data.slots.size() >= 1 &&
+        data.slots.size() <= 10 &&
+        ((data.slots[0] is map && data.slots[0].keys().size() <= 15) ||
+         (data.slots[0] is string && data.slots[0].size() <= 200)) &&
+        data.notes is string &&
+        data.notes.size() <= 1000 &&
+        isNonEmptyString(data.createdAt, 40);
+    }
+
+    // Strict anti-fraud create validation for public schedule suggestions
+    function isValidScheduleRequestCreate(data) {
+      return isValidScheduleRequestBase(data) &&
+        data.status == 'pendente' &&
+        data.lessonIds is list &&
+        data.lessonIds.size() == 0;
+    }
+
+    // Admin update validation for schedule request approval/rejection
+    function isValidScheduleRequestUpdate(data) {
+      return isValidScheduleRequestBase(data) &&
+        data.status in ['pendente', 'aprovada', 'recusada'] &&
+        data.lessonIds is list &&
+        data.lessonIds.size() <= 20 &&
+        (data.lessonIds.size() == 0 ||
+          (data.lessonIds[0] is string && data.lessonIds[0].size() <= 100));
+    }
+
+    // Public recorded 2-minute lesson preview validator (ZERO PII)
+    function isValidPreviewLesson(data) {
+      return hasOnlyAllowedFields([
+          'title', 'language', 'level', 'teacherName', 'videoUrl',
+          'description', 'recordedDate', 'previewLimitSeconds', 'active', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'title', 'language', 'videoUrl', 'previewLimitSeconds', 'active'
+        ]) &&
+        isNonEmptyString(data.title, 160) &&
+        isNonEmptyString(data.language, 60) &&
+        isOptionalString(data, 'level', 20) &&
+        isOptionalString(data, 'teacherName', 120) &&
+        isValidRequiredHttpsUrl(data.videoUrl, 600) &&
+        isOptionalString(data, 'description', 500) &&
+        isValidOptionalDateYMD(data, 'recordedDate') &&
+        data.previewLimitSeconds is number &&
+        data.previewLimitSeconds >= 15 &&
+        data.previewLimitSeconds <= 600 &&
+        data.active is bool &&
+        isOptionalString(data, 'createdAt', 40);
+    }
+
+    // Database-level duplicate payment/enrollment lock validator (ZERO PII)
+    function isValidPaymentLock(data) {
+      return hasOnlyAllowedFields([
+          'protocol', 'planId', 'createdDate', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'protocol', 'planId', 'createdDate', 'createdAt'
+        ]) &&
+        isStringInRange(data.protocol, 4, 30) &&
+        isNonEmptyString(data.planId, 120) &&
+        isValidDateYMD(data.createdDate) &&
+        isNonEmptyString(data.createdAt, 40);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Administrators allow-list (keyed by lowercase Google email)
+    match /admins/{adminEmail} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidAdmin(request.resource.data, adminEmail);
+      allow update: if isAdmin() &&
+        isValidAdmin(request.resource.data, adminEmail) &&
+        areImmutableFieldsUnchanged(['email']) &&
+        isCreatedAtUnchanged();
+      allow delete: if isAdmin() &&
+        adminEmail.lower() != 'renato.n2.trt@gmail.com' &&
+        adminEmail.lower() != authEmail();
+    }
+
+    // Teachers catalog
+    match /teachers/{teacherId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidTeacher(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidTeacher(request.resource.data) &&
+        isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // Students roster
+    match /students/{studentId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidStudent(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidStudent(request.resource.data) &&
+        isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // Scheduled & historical video lessons
+    match /lessons/{lessonId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidLesson(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidLesson(request.resource.data) &&
+        isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // Public course plans catalog (Public read, Admin write)
+    match /plans/{planId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+        isValidPlan(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidPlan(request.resource.data) &&
+        isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // System settings:
+    // - 'checkout': Public read, Admin create/update, no delete
+    // - 'automation': Strictly Admin-only read/create/update (contains webhookUrl & secret), no delete
+    match /settings/{docId} {
+      allow read: if docId == 'checkout' ||
+        (docId == 'automation' && isAdmin());
+      allow create: if isAdmin() && (
+        (docId == 'checkout' && isValidCheckoutSettings(request.resource.data)) ||
+        (docId == 'automation' && isValidAutomationSettings(request.resource.data))
+      );
+      allow update: if isAdmin() && (
+        (docId == 'checkout' && isValidCheckoutSettings(request.resource.data)) ||
+        (docId == 'automation' && isValidAutomationSettings(request.resource.data))
+      );
+      allow delete: if false;
+    }
+
+    // Student self-enrollment requests (Public create with anti-fraud lock, Admin-only read/update/delete)
+    match /enrollments/{enrollmentId} {
+      allow read: if isAdmin();
+      allow create: if isValidEnrollmentCreate(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidEnrollmentUpdate(request.resource.data) &&
+        areImmutableFieldsUnchanged(['protocol']) &&
+        isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // Immutable audit & access log (Admin-only read, append-only verified-auth create, no update/delete)
+    match /access_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAuthenticated() &&
+        isValidAccessLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Public sanitized teacher catalog (Public read, ZERO PII, Admin write)
+    match /public_teachers/{teacherId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+        isValidPublicTeacher(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidPublicTeacher(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Anonymous busy time slots for public conflict engine (Public read, ZERO PII, Admin write)
+    match /busy_slots/{slotId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+        isValidBusySlot(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidBusySlot(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Student schedule suggestions (Public create with anti-fraud lock, Admin-only read/update/delete)
+    match /schedule_requests/{requestId} {
+      allow read: if isAdmin();
+      allow create: if isValidScheduleRequestCreate(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidScheduleRequestUpdate(request.resource.data) &&
+        areImmutableFieldsUnchanged(['protocol']) &&
+        isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // Public recorded 2-minute lesson previews (Public read, ZERO PII, Admin write)
+    match /preview_lessons/{previewId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+        isValidPreviewLesson(request.resource.data);
+      allow update: if isAdmin() &&
+        isValidPreviewLesson(request.resource.data) &&
+        isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // Database-level duplicate payment/enrollment locks (ZERO PII, immutable SHA-256 keyed lock)
+    match /payment_locks/{lockKey} {
+      allow read: if isAdmin();
+      allow create: if lockKey.matches('^[a-f0-9]{64}$') &&
+        isValidPaymentLock(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Default Deny Catch-All
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

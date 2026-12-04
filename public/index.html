@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#007C89" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SAlemanyReyes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <title>SAlemanyReyes — Aulas Online de Inglês e Espanhol com Professor Nativo Americano</title>
+  <meta name="description" content="Aulas particulares 100% online de Inglês e Espanhol com o Prof. Samuel Alemany Reyes, nativo americano residente no Brasil. Agendamento flexível, sala de vídeo ao vivo e matrícula segura." />
+  <meta name="keywords" content="aulas de inglês online, professor nativo americano no Brasil, aulas de espanhol online, curso de inglês particular, SAlemanyReyes, Samuel Alemany Reyes" />
+  <meta name="author" content="Samuel Alemany Reyes — SAlemanyReyes Escola de Idiomas" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://salemanyreyes-idiomas.web.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="SAlemanyReyes — Escola de Idiomas" />
+  <meta property="og:title" content="SAlemanyReyes — Inglês e Espanhol 100% Online com Professor Nativo Americano" />
+  <meta property="og:description" content="Aprenda Inglês e Espanhol 100% online com o Prof. Samuel Alemany Reyes, nativo dos EUA morando no Brasil. Aulas ao vivo sob medida e matrícula online segura." />
+  <meta property="og:url" content="https://salemanyreyes-idiomas.web.app/" />
+  <meta property="og:image" content="https://salemanyreyes-idiomas.web.app/prof-samuel.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SAlemanyReyes — Inglês e Espanhol 100% Online" />
+  <meta name="twitter:description" content="Aulas particulares 100% online com o Prof. Samuel Alemany Reyes (nativo americano residente no Brasil)." />
+  <meta name="twitter:image" content="https://salemanyreyes-idiomas.web.app/prof-samuel.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "SAlemanyReyes — Escola de Idiomas Online",
+    "url": "https://salemanyreyes-idiomas.web.app/",
+    "image": "https://salemanyreyes-idiomas.web.app/prof-samuel.jpg",
+    "taxID": "66.454.598/0001-05",
+    "email": "alemanyjrsamuel@gmail.com",
+    "description": "Escola de idiomas 100% online especializada em aulas particulares de Inglês e Espanhol ministradas pelo Prof. Samuel Alemany Reyes, nativo americano residente no Brasil.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Brazil"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Samuel Alemany Reyes",
+      "image": "https://salemanyreyes-idiomas.web.app/prof-samuel.jpg",
+      "jobTitle": "Professor Nativo de Inglês e Espanhol",
+      "nationality": "American",
+      "knowsLanguage": ["en-US", "es", "pt-BR"]
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Cursos Online de Idiomas",
+      "itemListElement": [
+        {
+          "@type": "Course",
+          "name": "Aulas Particulares de Inglês 100% Online com Nativo Americano",
+          "description": "Aulas individuais ao vivo focadas em conversação, pronúncia nativa americana, viagens e carreira.",
+          "inLanguage": ["en-US", "pt-BR"]
+        },
+        {
+          "@type": "Course",
+          "name": "Aulas Particulares de Espanhol 100% Online",
+          "description": "Aulas individuais ao vivo de espanhol prático do nível iniciante ao avançado.",
+          "inLanguage": ["es", "pt-BR"]
+        }
+      ]
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=37" />
+</head>
+<body>
+  <!-- =========================================================
+       PORTAL UNIFICADO SAlemanyReyes (Layout Institucional Bordô + Laranja)
+       ========================================================= -->
+  <div class="portal-root uny-portal hidden" id="publicPortal">
+    <!-- Drawer Mobile (abre pelo botão hambúrguer no mobile ou modo mobile) -->
+    <aside class="uny-drawer" id="portalSidebar" aria-label="Menu do site">
+      <div class="uny-drawer-head">
+        <a href="/" class="uny-brand" data-portal-tab="home" data-scroll-to="inicio">
+          <span class="uny-brand-mark" aria-hidden="true">SR</span>
+          <span class="uny-brand-texts">
+            <span class="uny-brand-name">SAlemanyReyes</span>
+            <span class="uny-brand-sub">IDIOMAS ONLINE</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn" id="closePortalSidebarBtn" aria-label="Fechar menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="ed-side-nav" aria-label="Navegação do site">
+        <button type="button" class="ed-side-item active" data-portal-tab="home" data-scroll-to="inicio">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Início</span>
+        </button>
+        <button type="button" class="ed-side-item" data-portal-tab="aulas">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>As aulas & Como funciona</span>
+        </button>
+        <button type="button" class="ed-side-item" data-portal-tab="gravadas">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Aulas gravadas (2 min grátis)</span>
+        </button>
+        <button type="button" class="ed-side-item" data-portal-tab="apoio">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Planos de aula & Dúvidas</span>
+        </button>
+
+        <div class="ed-side-divider"></div>
+
+        <button type="button" class="ed-side-item" data-portal-tab="matricula">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Fazer matrícula</span>
+        </button>
+        <button type="button" class="ed-side-item" data-portal-tab="agendar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m10 15 2 2 4-4"/></svg>
+          <span>Sugerir horário</span>
+        </button>
+      </nav>
+
+      <div class="ed-sidebar-footer">
+        <div class="font-size-control" role="group" aria-label="Tamanho da fonte">
+          <button type="button" class="font-size-btn" data-font-action="dec" title="Diminuir fonte">A−</button>
+          <button type="button" class="font-size-reset" data-font-action="reset" title="Tamanho padrão da fonte">100%</button>
+          <button type="button" class="font-size-btn" data-font-action="inc" title="Aumentar fonte">A+</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-full btn-sm contrast-toggle-btn" data-toggle-contrast aria-pressed="false">
+          ◐ Alto Contraste
+        </button>
+        <button type="button" class="btn btn-ghost btn-full btn-sm device-toggle-btn" data-toggle-device-mode title="Alternar entre versão Mobile e Desktop">
+          📱 Versão Mobile
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="portalSidebarBackdrop"></div>
+
+    <!-- HEADER STICKY SUPERIOR (66px Desktop / 57px Mobile — Padrão Unyleya) -->
+    <header class="uny-header">
+      <div class="uny-header-inner">
+        <!-- Mobile Hambúrguer -->
+        <button type="button" class="uny-mob-menu-btn" id="openPortalSidebarBtn" aria-label="Abrir menu de navegação">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+
+        <!-- Logo Institucional -->
+        <a href="/" class="uny-brand" data-portal-tab="home" data-scroll-to="inicio">
+          <span class="uny-brand-texts">
+            <span class="uny-brand-name">SAlemanyReyes</span>
+            <span class="uny-brand-sub">IDIOMAS ONLINE</span>
+          </span>
+          <span class="uny-brand-chevron" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 8 8-8 8"/><path d="m13 4 8 8-8 8" opacity="0.55"/></svg>
+          </span>
+        </a>
+
+        <!-- Barra de Busca Central em Pílula Turquesa + Resultados Instantâneos -->
+        <div class="uny-search-wrap" id="unySearchWrap">
+          <form class="uny-search-pill" id="unyHeaderSearchForm" role="search">
+            <input type="search" id="unyHeaderSearchInput" class="uny-search-input" placeholder="Buscar curso, plano, aula..." aria-label="Buscar curso, plano ou conteúdo" autocomplete="off" aria-expanded="false" aria-controls="unySearchDropdown" />
+            <button type="button" class="uny-search-clear hidden" id="unyHeaderSearchClear" aria-label="Limpar busca" title="Limpar busca">×</button>
+            <button type="submit" class="uny-search-btn" id="unyHeaderSearchBtn" aria-label="Pesquisar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="uny-search-btn-label">Buscar</span>
+            </button>
+          </form>
+          <div class="uny-search-dropdown hidden" id="unySearchDropdown" role="listbox" aria-label="Resultados da pesquisa"></div>
+        </div>
+
+        <!-- Links de Navegação Desktop -->
+        <nav class="uny-desktop-nav" aria-label="Navegação principal">
+          <button type="button" class="uny-nav-link" data-portal-tab="aulas">Cursos & Aulas</button>
+          <button type="button" class="uny-nav-link uny-nav-highlight" data-portal-tab="gravadas">▶ Aulas Gravadas</button>
+          <button type="button" class="uny-nav-link" data-portal-tab="apoio">Planos & Dúvidas</button>
+        </nav>
+
+        <!-- CTA Outlined Laranja em Pílula + Ferramentas -->
+        <div class="uny-header-right">
+          <button type="button" class="uny-outline-orange-btn" data-portal-tab="agendar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Sugerir Horário</span>
+          </button>
+
+          <span class="uny-header-sep" aria-hidden="true"></span>
+
+          <div class="uny-header-tools" role="group" aria-label="Acessibilidade e visualização">
+            <button type="button" class="uny-tool-btn" data-font-action="dec" title="Diminuir fonte">A−</button>
+            <button type="button" class="uny-tool-btn" data-font-action="inc" title="Aumentar fonte">A+</button>
+            <button type="button" class="uny-tool-btn" data-toggle-contrast aria-pressed="false" title="Alternar Alto Contraste (WCAG AAA)">◐</button>
+            <button type="button" class="uny-tool-btn device-toggle-btn" data-toggle-device-mode title="Alternar entre Versão Mobile e Desktop">📱</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         CONTEÚDO PRINCIPAL DO SITE PÚBLICO
+         ========================================================= -->
+    <main class="uny-main">
+      <!-- PÁGINA 1: INÍCIO (LAYOUT COMPLETO PADRÃO UNYLEYA — HERO + BIG NUMBERS + FILTRO + CARDS + DIFERENCIAIS + CARD STICKY) -->
+      <section id="portalTabHome">
+        <div class="uny-page-shell">
+          <!-- Camada do Card Sticky Branco Flutuante à Direita (Desktop >= 1024px) -->
+          <div class="uny-sticky-layer">
+            <aside class="uny-sticky-card" aria-label="Acesso rápido à matrícula">
+              <div class="uny-sticky-head">
+                <h2>Garanta sua vaga e destrave seu idioma agora!</h2>
+                <p>Escolha o idioma desejado e acesse sua matrícula ou agenda em 1 clique:</p>
+              </div>
+
+              <!-- Seletor em Pílula Magenta (#0097A7) idêntico à referência -->
+              <div class="uny-pill-tabs" role="tablist" aria-label="Escolha o idioma">
+                <button type="button" class="uny-pill-tab active" data-uny-lang-pill="Inglês" role="tab" aria-selected="true">Inglês Online</button>
+                <button type="button" class="uny-pill-tab" data-uny-lang-pill="Espanhol" role="tab" aria-selected="false">Espanhol Online</button>
+              </div>
+
+              <!-- Mini Cartão do Professor -->
+              <div class="uny-sticky-teacher">
+                <img src="prof-samuel.jpg?v=16" alt="Prof. Samuel Alemany Reyes" class="uny-sticky-avatar" />
+                <div>
+                  <strong>Prof. Samuel Alemany Reyes</strong>
+                  <span>Nativo Americano no Brasil · 100% Online</span>
+                </div>
+              </div>
+
+              <!-- Resumo do Plano Selecionado -->
+              <div class="uny-sticky-plan-box">
+                <span class="uny-sticky-plan-kicker">PLANO SELECIONADO</span>
+                <strong id="unyStickyPlanTitle">Carregando plano...</strong>
+                <div class="uny-sticky-plan-row">
+                  <span id="unyStickyPlanMeta">Sessões ao vivo de 1 hora</span>
+                  <span class="uny-sticky-plan-price" id="unyStickyPlanPrice">—</span>
+                </div>
+              </div>
+
+              <!-- Botões de Ação (Direcionam para os formulários nas páginas dedicadas!) -->
+              <div class="uny-sticky-actions">
+                <button type="button" class="uny-orange-cta-btn" data-portal-tab="matricula" id="homeGoToEnrollBtn">
+                  QUERO ME MATRICULAR AGORA
+                </button>
+                <button type="button" class="uny-outline-maroon-btn" data-portal-tab="agendar">
+                  SUGERIR MEUS HORÁRIOS
+                </button>
+                <button type="button" class="uny-ghost-link-btn" data-portal-tab="gravadas">
+                  ▶ Assistir prévias de aulas gravadas (2 min grátis)
+                </button>
+              </div>
+
+              <p class="uny-sticky-legal">
+                Matrícula 100% segura com PIX Banco Central, bloqueio contra pagamento duplicado e garantia CDC de 7 dias.
+                <button type="button" class="uny-inline-legal" data-legal-doc="privacy">Política de Privacidade</button> e
+                <button type="button" class="uny-inline-legal" data-legal-doc="terms">Termos de Uso</button>.
+              </p>
+            </aside>
+          </div>
+
+          <!-- 1. HERO FULL-WIDTH BORDÔ / MAGENTA -->
+          <section class="uny-hero" id="inicio">
+            <div class="uny-container">
+              <div class="uny-left-col uny-hero-grid">
+                <div class="uny-hero-text">
+                  <nav class="uny-breadcrumb" aria-label="Localização">
+                    <span>Cursos 100% Online</span>
+                    <span class="uny-dot">•</span>
+                    <span>Inglês e Espanhol com Professor Nativo</span>
+                  </nav>
+                  <h1 class="uny-h1">
+                    DESTRAVE SUA FLUÊNCIA COM AULAS PARTICULARES DE INGLÊS E ESPANHOL 100% ONLINE
+                  </h1>
+                  <p class="uny-hero-sub">
+                    Aulas individuais de 1 hora ao vivo com o <strong>Prof. Samuel Alemany Reyes</strong> — nativo americano morando no Brasil.
+                  </p>
+                </div>
+
+                <!-- Destaque Visual do Professor na Hero -->
+                <div class="uny-hero-portrait-wrap">
+                  <div class="uny-hero-portrait-frame">
+                    <img id="edTeacherPhotoImg" src="prof-samuel.jpg?v=16" alt="Prof. Samuel Alemany Reyes — Professor Nativo de Inglês e Espanhol" loading="eager" />
+                    <div class="uny-hero-portrait-badge">
+                      <strong>Hi, I'm Samuel.</strong>
+                      <span>Nativo americano no Brasil</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. FAIXA DE 4 BIG NUMBERS SOBREPOSTOS (-mt-12) -->
+          <section class="uny-bignumbers-wrap" aria-label="Destaques da escola">
+            <div class="uny-container">
+              <div class="uny-left-col">
+                <div class="uny-bignumbers-grid">
+                  <div class="uny-bignum-card">
+                    <span class="uny-bignum-val">100% Online</span>
+                    <span class="uny-bignum-lbl">Aulas individuais ao vivo por vídeo</span>
+                  </div>
+                  <div class="uny-bignum-card">
+                    <span class="uny-bignum-val">Nativo EUA</span>
+                    <span class="uny-bignum-lbl">Prof. Samuel residente no Brasil</span>
+                  </div>
+                  <div class="uny-bignum-card">
+                    <span class="uny-bignum-val">2 Idiomas</span>
+                    <span class="uny-bignum-lbl">Inglês e Espanhol (CEFR A1–C2)</span>
+                  </div>
+                  <div class="uny-bignum-card">
+                    <span class="uny-bignum-val">1h / Sessão</span>
+                    <span class="uny-bignum-lbl">Vocabulário e plano de aula salvos</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card Mobile Pós-Hero (no Mobile o Card Sticky entra no fluxo logo abaixo do Hero!) -->
+          <section class="uny-mobile-cta-flow">
+            <div class="uny-container">
+              <div class="uny-sticky-card uny-mobile-card">
+                <div class="uny-sticky-head">
+                  <h2>Garanta sua vaga e destrave seu idioma agora!</h2>
+                  <p>Escolha o idioma e acesse matrícula, agenda ou prévias gravadas:</p>
+                </div>
+                <div class="uny-pill-tabs" role="tablist">
+                  <button type="button" class="uny-pill-tab active" data-uny-lang-pill="Inglês">Inglês Online</button>
+                  <button type="button" class="uny-pill-tab" data-uny-lang-pill="Espanhol">Espanhol Online</button>
+                </div>
+                <div class="uny-sticky-actions" style="margin-top:12px;">
+                  <button type="button" class="uny-orange-cta-btn" data-portal-tab="matricula">QUERO ME MATRICULAR AGORA</button>
+                  <button type="button" class="uny-outline-maroon-btn" data-portal-tab="agendar">SUGERIR MEUS HORÁRIOS</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. FAIXA DE FILTRO / BUSCA BORDÔ (#007C89) -->
+          <section class="uny-filter-band" id="edPlanos">
+            <div class="uny-container">
+              <div class="uny-left-col">
+                <h2 class="uny-h2-white">Selecione um plano de aulas na SAlemanyReyes</h2>
+                <div class="uny-filter-input-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="search" id="unyAreaFilterInput" class="uny-filter-input" placeholder="Pesquise pelo plano ou objetivo (ex.: Avulso, Mensal, 4 sessões)..." />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. LISTAGEM DE PLANOS EM CARDS HORIZONTAIS (PADRÃO EXATO UNYLEYA) -->
+          <section class="uny-courses-band">
+            <div class="uny-container">
+              <div class="uny-left-col">
+                <h2 class="uny-h2-maroon">Planos de Inglês e Espanhol 100% Online</h2>
+                <div class="uny-courses-list" id="portalHomePlansGrid">
+                  <p class="page-subtitle">Carregando planos disponíveis...</p>
+                </div>
+
+                <div class="uny-list-sublinks">
+                  <button type="button" class="uny-outline-maroon-btn uny-btn-sm" data-portal-tab="aulas">Ver Como Funcionam as Aulas →</button>
+                  <button type="button" class="uny-outline-maroon-btn uny-btn-sm" data-portal-tab="apoio">Planos de Aula & Dúvidas →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. SEÇÃO INSTITUCIONAL & DIFERENCIAIS (GRADIENTE #007C89 → #00B4C6) -->
+          <section class="uny-diff-band" id="edSobre">
+            <div class="uny-container">
+              <div class="uny-left-col">
+                <h2 class="uny-h2-white">Por que aprender idiomas na SAlemanyReyes</h2>
+                <p class="uny-diff-lead">
+                  Com o <strong>Prof. Samuel Alemany Reyes</strong> — nativo americano morando no Brasil — você pratica conversação real desde a primeira sessão, corrigindo exatamente onde quem fala português costuma travar.
+                </p>
+
+                <!-- Destaque de Vídeo 16:9 com Borda Bicolor Branca/Laranja (idêntico ao player Unyleya!) -->
+                <button type="button" class="uny-video-showcase" data-portal-tab="gravadas">
+                  <div class="uny-video-showcase-inner">
+                    <span class="uny-video-badge">DEGUSTAÇÃO GRATUITA · 2 MINUTOS</span>
+                    <span class="uny-video-play-btn" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    </span>
+                    <strong>Assista prévias de aulas gravadas com o Prof. Samuel</strong>
+                    <span>Conheça a didática real antes de se matricular · Clique para abrir a sala de prévias</span>
+                  </div>
+                </button>
+
+                <!-- 4 Cards Brancos Empilhados com Badge Quadrado Elevado à Esquerda -->
+                <div class="uny-diff-cards">
+                  <article class="uny-diff-card">
+                    <div class="uny-diff-icon-badge" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19"/></svg>
+                    </div>
+                    <h3>Professor Nativo Americano no Brasil</h3>
+                    <p>Pronúncia americana autêntica e espanhol prático ministrados por quem entende a cultura e os desafios de quem fala português.</p>
+                  </article>
+
+                  <article class="uny-diff-card">
+                    <div class="uny-diff-icon-badge" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10.5 5.22-3.48a.5.5 0 0 1 .78.42v9.12a.5.5 0 0 1-.78.42L16 13.5"/></svg>
+                    </div>
+                    <h3>Sala de Vídeo Integrada + Vocabulário Salvo</h3>
+                    <p>Estude de qualquer lugar com aulas ao vivo de 1 hora, chat interativo e quadro de expressões salvo para revisão semanal.</p>
+                  </article>
+
+                  <article class="uny-diff-card">
+                    <div class="uny-diff-icon-badge" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+                    </div>
+                    <h3>Agendamento Inteligente Sem Conflitos</h3>
+                    <p>Sugira seus dias e horários preferidos e receba recomendações livres instantaneamente sempre que um horário estiver ocupado.</p>
+                  </article>
+
+                  <article class="uny-diff-card">
+                    <div class="uny-diff-icon-badge" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <h3>Matrícula Segura & Transparência Total</h3>
+                    <p>Pagamento direto via PIX Banco Central com bloqueio contra cobrança duplicada, CNPJ oficial e planos de aula abertos em PDF.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- PÁGINA 1A: AS AULAS & COMO FUNCIONA (/aulas) -->
+      <section id="portalTabAulas" class="uny-subpage hidden">
+        <div class="uny-subpage-hero">
+          <div class="uny-container">
+            <button type="button" class="uny-back-pill" data-portal-tab="home">← Voltar ao início</button>
+            <span class="uny-sub-kicker">METODOLOGIA SAlemanyReyes</span>
+            <h1 class="uny-h1">AS AULAS & COMO FUNCIONA</h1>
+            <p class="uny-hero-sub">Sem turma lotada nem apostila engessada — cada encontro acompanha a sua rotina e o seu objetivo real.</p>
+          </div>
+        </div>
+
+        <div class="uny-container uny-subpage-body">
+          <h2 class="uny-h2-maroon" style="margin-bottom:18px;">Objetivos trabalhados nas sessões</h2>
+          <div class="ed-grid-2" style="margin-bottom:36px;">
+            <div class="ed-num-item">
+              <span class="ed-item-kicker">01 / CONVERSAÇÃO</span>
+              <h3>Falar com naturalidade</h3>
+              <p>Prática real desde o primeiro dia, com correção leve de pronúncia americana.</p>
+            </div>
+            <div class="ed-num-item">
+              <span class="ed-item-kicker">02 / TRABALHO & ENTREVISTAS</span>
+              <h3>Segurança em reuniões</h3>
+              <p>Preparação objetiva para entrevistas internacionais e rotina corporativa.</p>
+            </div>
+            <div class="ed-num-item">
+              <span class="ed-item-kicker">03 / ESPANHOL PRÁTICO</span>
+              <h3>Fluência sem portunhol</h3>
+              <p>Vocabulário natural para negócios, viagens e conversas do dia a dia.</p>
+            </div>
+            <div class="ed-num-item">
+              <span class="ed-item-kicker">04 / VIAGENS & DIA A DIA</span>
+              <h3>Autonomia fora do país</h3>
+              <p>Situações reais para se comunicar com confiança em qualquer destino.</p>
+            </div>
+          </div>
+
+          <section class="ed-soft-block" id="edComoFunciona">
+            <div class="ed-section-head">
+              <div>
+                <span class="ed-kicker">PASSO A PASSO</span>
+                <h2 class="uny-h2-maroon">Simples do começo ao fim.</h2>
+              </div>
+              <p class="ed-section-desc">Matrícula online, escolha de horários sem conflitos e sala de vídeo integrada.</p>
+            </div>
+            <div class="ed-grid-3">
+              <div class="ed-step-item">
+                <span class="ed-serif-num">01</span>
+                <h3>Escolha seu plano</h3>
+                <p>Faça sua matrícula online e conclua o pagamento seguro direto pelo PIX ou link.</p>
+              </div>
+              <div class="ed-step-item">
+                <span class="ed-serif-num">02</span>
+                <h3>Sugira seus horários</h3>
+                <p>O sistema verifica conflitos na hora e sugere horários livres automaticamente.</p>
+              </div>
+              <div class="ed-step-item">
+                <span class="ed-serif-num">03</span>
+                <h3>Estude ao vivo</h3>
+                <p>Aulas 100% online com quadro de vocabulário e anotações salvos para revisão.</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="ed-home-plan-cta" style="margin-top:28px;">
+            <button type="button" class="uny-orange-cta-btn uny-btn-inline" data-portal-tab="matricula">QUERO ME MATRICULAR →</button>
+            <button type="button" class="uny-outline-maroon-btn uny-btn-inline" data-portal-tab="apoio">Planos de Aula & Dúvidas</button>
+            <button type="button" class="uny-outline-maroon-btn uny-btn-inline" data-portal-tab="gravadas">▶ Aulas Gravadas</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 1B: PLANOS DE AULA & DÚVIDAS FREQUENTES (/apoio) -->
+      <section id="portalTabApoio" class="uny-subpage hidden">
+        <div class="uny-subpage-hero">
+          <div class="uny-container">
+            <button type="button" class="uny-back-pill" data-portal-tab="home">← Voltar ao início</button>
+            <span class="uny-sub-kicker">MATERIAL DE APOIO & PERGUNTAS FREQUENTES</span>
+            <h1 class="uny-h1">PLANOS DE AULA & DÚVIDAS</h1>
+            <p class="uny-hero-sub">Consulte online ou salve em PDF o plano de aula do aluno e do professor, e tire todas as dúvidas antes de começar.</p>
+          </div>
+        </div>
+
+        <div class="uny-container uny-subpage-body">
+          <section class="ed-soft-block" id="edMaterial" style="margin-top:0;">
+            <div class="ed-section-head">
+              <div>
+                <span class="ed-kicker">MATERIAL DE APOIO</span>
+                <h2 class="uny-h2-maroon">Planos de aula para aluno e professor.</h2>
+              </div>
+              <p class="ed-section-desc">Roteiro completo de 60 minutos, checklist, trilha CEFR (Inglês e Espanhol) e exportação em PDF.</p>
+            </div>
+
+            <div class="ed-material-grid">
+              <article class="ed-material-card">
+                <span class="ed-item-kicker">PARA O ALUNO · SESSÃO DE 60 MIN</span>
+                <h3>Plano de Aula do Aluno</h3>
+                <p>Entenda cada etapa da sua aula ao vivo — do aquecimento até o vocabulário salvo — com checklist pré-aula, rotina semanal de 15 min/dia e trilha CEFR (A1 ao C2).</p>
+                <ul class="ed-material-list">
+                  <li>5 blocos cronometrados da aula de 1 hora</li>
+                  <li>Checklist rápido antes de entrar na sala de vídeo</li>
+                  <li>Trilha prática de Inglês e Espanhol (CEFR)</li>
+                </ul>
+                <div class="ed-material-actions">
+                  <button type="button" class="uny-orange-cta-btn uny-btn-inline" data-open-plan="student">Abrir plano do aluno</button>
+                  <button type="button" class="uny-outline-maroon-btn uny-btn-inline" data-print-plan="student">🖨️ Salvar PDF</button>
+                </div>
+              </article>
+
+              <article class="ed-material-card">
+                <span class="ed-item-kicker">PARA O PROFESSOR · ROTEIRO PEDAGÓGICO</span>
+                <h3>Plano de Aula do Professor</h3>
+                <p>Roteiro didático minuto a minuto focado em 70% de fala do aluno, banco de temas prontos (Inglês e Espanhol) e gerador de ficha personalizada imprimível.</p>
+                <ul class="ed-material-list">
+                  <li>Condução pedagógica de 00 a 60 minutos com dicas didáticas</li>
+                  <li>Banco de temas A1–C2 para Inglês e Espanhol</li>
+                  <li>Gerador de ficha personalizada em PDF para enviar ao aluno</li>
+                </ul>
+                <div class="ed-material-actions">
+                  <button type="button" class="uny-orange-cta-btn uny-btn-inline" data-open-plan="teacher">Abrir plano do professor</button>
+                  <button type="button" class="uny-outline-maroon-btn uny-btn-inline" data-print-plan="teacher">🖨️ Salvar PDF</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- FAQ no estilo exato da Unyleya (#F5F5F5 rounded-2xl) -->
+          <section class="uny-faq-section" id="edDuvidas">
+            <div class="uny-faq-head">
+              <div class="uny-faq-icon" aria-hidden="true">?</div>
+              <h2 class="uny-h2-maroon">Perguntas Frequentes</h2>
+            </div>
+            <div class="uny-faq-list">
+              <details class="uny-faq-item" open>
+                <summary>Como funcionam as aulas 100% online?</summary>
+                <p>Aulas individuais ao vivo por vídeo (1 hora cada), com foco prático em conversação, pronúncia nativa americana e vocabulário salvo.</p>
+              </details>
+              <details class="uny-faq-item">
+                <summary>Posso escolher meus dias e horários?</summary>
+                <p>Sim! Na página <strong>Sugerir horário</strong> você escolhe seus horários preferidos e o sistema indica opções livres na hora se houver conflito.</p>
+              </details>
+              <details class="uny-faq-item">
+                <summary>O pagamento é seguro?</summary>
+                <p>Sim. Nenhum dado de cartão ou senha passa por este site, há proteção automática contra pagamento duplicado e no PIX você confere o nome real do titular direto no seu banco antes de confirmar.</p>
+              </details>
+              <details class="uny-faq-item">
+                <summary>Como funciona cancelamento e reembolso?</summary>
+                <p>Seguimos o Código de Defesa do Consumidor (art. 49): reembolso integral em até 7 dias corridos e sem fidelidade obrigatória em planos mensais.</p>
+              </details>
+              <details class="uny-faq-item">
+                <summary>Posso assistir uma prévia antes de me matricular?</summary>
+                <p>Sim! Clique em <strong>Aulas Gravadas</strong> no menu superior para assistir até 2 minutos gratuitos de degustação das aulas gravadas.</p>
+              </details>
+            </div>
+
+            <div class="uny-faq-wa-foot">
+              <span>Ainda ficou dúvida? Fale direto pelo</span>
+              <a href="https://wa.me/5521969311592" target="_blank" rel="noopener noreferrer" class="uny-faq-wa-link" data-whatsapp-cta>WhatsApp</a>
+              <span>ou confira</span>
+              <button type="button" class="uny-inline-legal" data-portal-tab="gravadas">as aulas gravadas</button>.
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- PÁGINA 2: AULAS GRAVADAS (DEGUSTAÇÃO 2 MINUTOS /gravadas) -->
+      <section id="portalTabGravadas" class="uny-subpage hidden">
+        <div class="uny-subpage-hero">
+          <div class="uny-container">
+            <button type="button" class="uny-back-pill" data-portal-tab="home">← Voltar ao início</button>
+            <span class="uny-sub-kicker">DEGUSTAÇÃO GRATUITA · 2 MINUTOS</span>
+            <h1 class="uny-h1">PRÉVIAS DE AULAS GRAVADAS</h1>
+            <p class="uny-hero-sub">Conheça a didática real do Prof. Samuel Alemany Reyes: cada gravação libera 2 minutos gratuitos com bloqueio automático ao final do tempo.</p>
+          </div>
+        </div>
+
+        <div class="uny-container uny-subpage-body">
+          <div id="portalPreviewsGrid" class="ed-previews-grid">
+            <p class="page-subtitle">Carregando prévias disponíveis...</p>
+          </div>
+
+          <div class="ed-home-plan-cta" style="margin-top:28px;">
+            <button type="button" class="uny-orange-cta-btn uny-btn-inline" data-portal-tab="matricula">QUERO ME MATRICULAR →</button>
+            <button type="button" class="uny-outline-maroon-btn uny-btn-inline" data-portal-tab="agendar">Sugerir horário de aula</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 3: MATRÍCULA & PAGAMENTO SEGURO (/matricula) -->
+      <section id="portalTabMatricula" class="uny-subpage hidden">
+        <div class="uny-subpage-hero">
+          <div class="uny-container">
+            <button type="button" class="uny-back-pill" data-portal-tab="home">← Voltar ao início</button>
+            <span class="uny-sub-kicker">MATRÍCULA ONLINE & PAGAMENTO SEGURO</span>
+            <h1 class="uny-h1">ESCOLHA SEU PLANO E CONCLUA SUA INSCRIÇÃO</h1>
+            <p class="uny-hero-sub">Preencha seus dados abaixo para gerar seu protocolo oficial e concluir via PIX ou link criptografado — com bloqueio automático contra pagamento duplicado.</p>
+          </div>
+        </div>
+
+        <div class="uny-container uny-subpage-body">
+        <div id="portalEnrollFormWrap">
+          <div class="ed-plans-grid" id="portalPlansGrid">
+            <p class="page-subtitle">Carregando planos disponíveis...</p>
+          </div>
+
+          <!-- Aviso de bloqueio de pagamento duplicado (quando já existe pedido em aberto) -->
+          <div id="portalDupPayBanner" class="dup-pay-banner hidden" role="alert">
+            <div>
+              <strong>🛡️ Proteção contra pagamento duplicado ativa</strong>
+              <p id="portalDupPayText"></p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="ed-btn-solid ed-btn-xs" id="portalRestoreExistingCheckoutBtn">Ver meu protocolo e PIX já gerado</button>
+            </div>
+          </div>
+
+          <div class="ed-enroll-drawer" id="edEnrollDrawer">
+            <div class="enroll-layout">
+              <div class="ed-form-card">
+                <div style="margin-bottom:16px;">
+                  <span class="ed-kicker">FORMULÁRIO DE MATRÍCULA</span>
+                  <h3 class="ed-h3">Seus dados para começar</h3>
+                </div>
+                <form id="portalEnrollForm">
+                  <div id="portalEnrollAlert" class="form-alert hidden"></div>
+                  <div class="form-grid">
+                    <div class="form-field full">
+                      <label class="form-label" for="peName">Nome completo *</label>
+                      <input class="input" id="peName" required placeholder="Seu nome completo" />
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="peEmail">E-mail *</label>
+                      <input class="input" type="email" id="peEmail" required placeholder="voce@email.com" />
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="pePhone">WhatsApp *</label>
+                      <input class="input" id="pePhone" required placeholder="(21) 99999-0000" />
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="peLanguage">Idioma *</label>
+                      <select class="select" id="peLanguage" required>
+                        <option value="Inglês">Inglês</option>
+                        <option value="Espanhol">Espanhol</option>
+                        <option value="Inglês e Espanhol">Inglês e Espanhol</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="peLevel">Nível atual</label>
+                      <select class="select" id="peLevel">
+                        <option value="A1">A1 — Iniciante</option>
+                        <option value="A2">A2 — Básico</option>
+                        <option value="B1">B1 — Intermediário</option>
+                        <option value="B2">B2 — Intermediário Superior</option>
+                        <option value="C1">C1 — Avançado</option>
+                        <option value="C2">C2 — Proficiente</option>
+                      </select>
+                    </div>
+                    <div class="form-field full">
+                      <label class="form-label" for="peSchedule">Melhor período para as aulas</label>
+                      <select class="select" id="peSchedule">
+                        <option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option>
+                        <option value="Tarde (13h às 18h)">Tarde (13h às 18h)</option>
+                        <option value="Noite (18h às 21h30)" selected>Noite (18h às 21h30)</option>
+                        <option value="Finais de semana">Finais de semana</option>
+                        <option value="Horário flexível">Horário flexível</option>
+                      </select>
+                    </div>
+                    <div class="form-field full">
+                      <label class="form-label" for="peGoal">Objetivo (opcional)</label>
+                      <input class="input" id="peGoal" placeholder="Ex: Conversação, viagem, trabalho..." />
+                    </div>
+                    <div class="form-field full">
+                      <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.8rem; color:var(--text-secondary); cursor:pointer;">
+                        <input type="checkbox" id="peTerms" required style="margin-top:3px;" />
+                        <span>Concordo com os Termos de Uso e Política de Privacidade (LGPD) da <strong>SAlemanyReyes</strong>.</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div style="margin-top:18px;">
+                    <button type="submit" class="ed-btn-solid btn-full" id="portalEnrollSubmitBtn">
+                      Confirmar matrícula e ir para pagamento
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <aside class="ed-summary-box summary-card">
+                <span class="ed-kicker">RESUMO</span>
+                <div class="summary-row"><span style="color:var(--text-muted)">Plano</span><strong id="pSumPlanName">—</strong></div>
+                <div class="summary-row"><span style="color:var(--text-muted)">Sessões</span><strong id="pSumPlanSessions">—</strong></div>
+                <div class="summary-row"><span style="color:var(--text-muted)">Cobrança</span><strong id="pSumPlanCycle">—</strong></div>
+                <div class="summary-total"><span>Total</span><span style="color:var(--ed-accent)" id="pSumPlanPrice">R$ 0,00</span></div>
+                <p class="ed-micro" style="margin-top:14px;">
+                  🛡️ Bloqueio ativo contra pagamentos duplicados no mesmo dia. Pagamento direto via PIX (você confere o titular no seu banco) ou link criptografado. Garantia CDC de 7 dias.
+                </p>
+                <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+                  <button type="button" class="uny-ghost-link-btn" id="pViewSampleReceiptBtn" style="font-size:0.78rem;">
+                    🧾 Ver modelo de comprovante (Exemplo PIX R$ 1,00)
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <div id="portalCheckoutWrap" class="checkout-success-card hidden">
+          <div class="panel">
+            <div class="panel-header" style="background:var(--ed-soft);">
+              <div>
+                <span class="protocol-box" id="pOutProtocol">Protocolo: MAT-2026-0000</span>
+                <h2 class="panel-title" style="margin-top:10px; font-size:1.25rem;">Matrícula registrada! Conclua o pagamento</h2>
+                <p class="panel-subtitle" id="pOutSummaryLine">Resumo do pedido</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="dup-pay-note">
+                🛡️ <strong>Bloqueio de pagamento duplicado ativo:</strong> este protocolo já protege você contra cobranças repetidas para este mesmo plano e e-mail hoje.
+              </div>
+              <div id="pCheckoutLinkBox" class="payment-option-box hidden">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                  <div>
+                    <h3 class="panel-title">Cartão de Crédito (Checkout Seguro)</h3>
+                    <p class="panel-subtitle">Ambiente oficial criptografado PCI-DSS.</p>
+                  </div>
+                  <a id="pCheckoutExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="ed-btn-solid">
+                    Pagar com Cartão →
+                  </a>
+                </div>
+              </div>
+
+              <div id="pPixBox" class="payment-option-box hidden">
+                <h3 class="panel-title">Pagar via PIX</h3>
+                <p class="panel-subtitle">Escaneie o QR Code ou copie o código PIX Copia e Cola.</p>
+                <div class="pix-grid">
+                  <div class="pix-qr-box" id="pPixQrBox"></div>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6;">
+                      <strong>Favorecido:</strong> <span id="pPixMerchantLabel">SAlemanyReyes</span><br />
+                      <strong>Chave PIX:</strong> <code id="pPixKeyDisplay" style="background:#fff; padding:2px 6px; border-radius:5px; border:1px solid var(--border);">-</code><br />
+                      <strong>Valor:</strong> <span id="pPixAmountLabel">R$ 0,00</span>
+                    </div>
+                    <textarea id="pPixPayloadOutput" class="pix-code-textarea" rows="3" readonly></textarea>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                      <button type="button" class="btn btn-teal btn-sm" id="pCopyPixBtn">Copiar PIX (Copia e Cola)</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="pCopyPixKeyBtn">Copiar Chave</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="pManualPaymentBox" class="payment-option-box hidden">
+                <h3 class="panel-title">Próximo passo</h3>
+                <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.55; margin-top:6px;">
+                  Pré-matrícula recebida! Entraremos em contato pelo WhatsApp e e-mail informados para concluir seu pagamento.
+                </p>
+              </div>
+
+              <div id="pInstructionsBox" style="margin-top:16px; font-size:0.85rem; color:var(--text-secondary); line-height:1.55;"></div>
+
+              <!-- Emissão Automática de Comprovante no Contato do Aluno -->
+              <div class="sr-receipt-confirm-box" id="pReceiptConfirmBox">
+                <div>
+                  <strong>🧾 Já efetuou o pagamento? Gere seu Comprovante de Matrícula agora</strong>
+                  <p>O comprovante inclui seu protocolo, o <strong>tipo de plano selecionado</strong>, o <strong>valor pago</strong> e pode ser enviado direto para o seu WhatsApp, e-mail ou salvo em PDF.</p>
+                </div>
+                <button type="button" class="uny-orange-cta-btn uny-btn-inline" id="pGenerateStudentReceiptBtn">
+                  ✓ Já paguei — Gerar Comprovante no meu Contato
+                </button>
+              </div>
+
+              <div id="pStudentReceiptInlineWrap" class="hidden" style="margin-top:16px;"></div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+                <a id="pWhatsappReceiptBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal hidden">Enviar Comprovante no WhatsApp</a>
+                <button type="button" class="uny-orange-cta-btn uny-btn-inline" id="pGoToScheduleAfterEnrollBtn">Sugerir Horários das Aulas →</button>
+                <button type="button" class="btn btn-secondary" id="pNewEnrollBtn">Escolher outro plano</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div><!-- fim .uny-container.uny-subpage-body -->
+      </section>
+
+      <!-- PÁGINA 4: SUGERIR HORÁRIO DE AULA (/agendar) -->
+      <section id="portalTabAgendar" class="uny-subpage hidden">
+        <div class="uny-subpage-hero">
+          <div class="uny-container">
+            <button type="button" class="uny-back-pill" data-portal-tab="home">← Voltar ao início</button>
+            <span class="uny-sub-kicker">AGENDA INTELIGENTE EM TEMPO REAL</span>
+            <h1 class="uny-h1">SUGIRA DIAS E HORÁRIOS PARA SUAS AULAS</h1>
+            <p class="uny-hero-sub">Verifique a disponibilidade do professor na hora. Se houver conflito, o sistema sugere automaticamente opções livres para você escolher com 1 clique.</p>
+          </div>
+        </div>
+
+        <div class="uny-container uny-subpage-body">
+        <div id="portalScheduleFormWrap" class="enroll-layout">
+          <form id="portalScheduleForm">
+            <div class="panel" style="margin-bottom:20px;">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">1. Identificação do Aluno</h2>
+                  <p class="panel-subtitle">Informe seus dados e o idioma da aula</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div id="portalScheduleAlert" class="form-alert hidden"></div>
+                <div class="form-grid">
+                  <div class="form-field full">
+                    <label class="form-label" for="agName">Seu nome completo *</label>
+                    <input class="input" id="agName" required placeholder="Nome do aluno" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="agEmail">Seu e-mail *</label>
+                    <input class="input" type="email" id="agEmail" required placeholder="voce@email.com" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="agPhone">WhatsApp / Telefone *</label>
+                    <input class="input" id="agPhone" required placeholder="(21) 99999-0000" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="agLanguage">Idioma da aula *</label>
+                    <select class="select" id="agLanguage" required>
+                      <option value="Inglês">Inglês</option>
+                      <option value="Espanhol">Espanhol</option>
+                      <option value="Francês">Francês</option>
+                      <option value="Alemão">Alemão</option>
+                      <option value="Italiano">Italiano</option>
+                      <option value="Japonês">Japonês</option>
+                      <option value="Mandarim">Mandarim</option>
+                      <option value="Português para Estrangeiros">Português para Estrangeiros</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="agLevel">Nível atual</label>
+                    <select class="select" id="agLevel">
+                      <option value="A1">A1 — Iniciante</option>
+                      <option value="A2">A2 — Básico</option>
+                      <option value="B1">B1 — Intermediário</option>
+                      <option value="B2">B2 — Intermediário Superior</option>
+                      <option value="C1">C1 — Avançado</option>
+                      <option value="C2">C2 — Proficiente</option>
+                    </select>
+                  </div>
+                  <div class="form-field full">
+                    <label class="form-label" for="agTopic">Tema ou foco desejado para as aulas (opcional)</label>
+                    <input class="input" id="agTopic" placeholder="Ex: Conversação, entrevista de emprego, gramática básica..." />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">2. Escolha o Professor, Dia e Horário</h2>
+                  <p class="panel-subtitle">Verificação automática de conflitos contra a grade oficial da escola</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="form-field full">
+                    <label class="form-label" for="agTeacher">Professor *</label>
+                    <select class="select" id="agTeacher"></select>
+                    <span class="form-hint" id="agTeacherInfo"></span>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="agDate">Data desejada *</label>
+                    <input class="input" type="date" id="agDate" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="agTime">Horário desejado *</label>
+                    <input class="input" type="time" id="agTime" value="15:00" />
+                  </div>
+                  <div class="form-field full">
+                    <label class="form-label" for="agDuration">Duração da sessão</label>
+                    <select class="select" id="agDuration">
+                      <option value="30">30 minutos</option>
+                      <option value="45">45 minutos</option>
+                      <option value="60" selected>1 hora (60 minutos)</option>
+                      <option value="90">1h30 (90 minutos)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Status de Disponibilidade / Conflito -->
+                <div id="agAvailabilityBox" class="avail-box neutral" style="margin-top:16px;">
+                  Escolha data e horário para verificar disponibilidade.
+                </div>
+
+                <!-- Sugestões Automáticas em Caso de Conflito -->
+                <div id="agAlternativesWrap" class="hidden" style="margin-top:14px;">
+                  <p style="font-size:0.83rem; font-weight:700; color:var(--text); margin-bottom:8px;">
+                    💡 Outras opções de agendamento livres (clique para selecionar):
+                  </p>
+                  <div id="agAlternativesList" class="alt-slots-grid"></div>
+                </div>
+
+                <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-teal" id="agAddSlotBtn" disabled>
+                    + Adicionar este horário à minha sugestão
+                  </button>
+                </div>
+
+                <div class="form-field full" style="margin-top:16px;">
+                  <label class="form-label" for="agNotes">Observações adicionais (opcional)</label>
+                  <textarea class="textarea" id="agNotes" rows="2" placeholder="Alguma preferência extra para o professor?"></textarea>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <aside class="panel summary-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Seus Horários Sugeridos</h2>
+                <p class="panel-subtitle" id="agDraftCount">0 horário(s) selecionado(s)</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="agDraftSlotsList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;"></div>
+              <button type="submit" form="portalScheduleForm" class="btn btn-primary btn-full" id="agSubmitRequestBtn" disabled style="padding:12px 16px;">
+                Enviar Sugestão de Horários
+              </button>
+              <div class="trust-list">
+                <div>⚡ <strong>Zero Conflitos:</strong> você só consegue adicionar horários que estão realmente livres na agenda do professor.</div>
+                <div>📆 <strong>Monte seu mês:</strong> se você está no Plano Mensal de 4 sessões, pode adicionar todas as 4 datas de uma vez!</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div id="portalScheduleSuccess" class="checkout-success-card hidden">
+          <div class="panel">
+            <div class="panel-header" style="background:linear-gradient(135deg, #ecfeff 0%, #fff5ee 100%);">
+              <div>
+                <span class="protocol-box" id="agOutProtocol">Protocolo: AGD-2026-0000</span>
+                <h2 class="panel-title" style="margin-top:10px; font-size:1.25rem;">Sugestão de horários enviada com sucesso!</h2>
+                <p class="panel-subtitle">A coordenação da SAlemanyReyes recebeu sua solicitação e confirmará o agendamento em breve.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="agOutSummary" style="font-size:0.9rem; color:var(--text-secondary);"></div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+                <a id="agWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal hidden">Avisar no WhatsApp da Escola</a>
+                <button type="button" class="btn btn-secondary" id="agNewRequestBtn">Sugerir outros horários</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div><!-- fim .uny-container.uny-subpage-body -->
+      </section>
+
+      <!-- ABA 3: ÁREA DO ADMINISTRADOR (LOGIN GOOGLE) -->
+      <section id="portalTabAdmin" class="hidden">
+        <div class="auth-inline-wrap" id="authGate">
+          <div class="auth-card">
+            <div class="auth-brand">
+              <div class="brand-logo" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9.5"></circle>
+                  <path d="M2.5 12h19"></path>
+                  <path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19"></path>
+                </svg>
+              </div>
+              <div>
+                <h1 class="auth-title">Área do Administrador</h1>
+                <p class="auth-sub">SAlemanyReyes • Gestão Escolar</p>
+              </div>
+            </div>
+
+            <p class="auth-desc" id="authDesc">
+              Acesse com sua conta Google autorizada para gerenciar professores, alunos, aprovar matrículas e confirmar sugestões de horários.
+            </p>
+
+            <div class="form-alert hidden" id="authErrorBox"></div>
+
+            <button class="btn btn-google btn-full" id="googleSignInBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>Entrar com Google</span>
+            </button>
+
+            <button class="btn btn-secondary btn-full hidden" id="authSwitchAccountBtn" type="button" style="margin-top:10px;">
+              Sair e tentar outra conta Google
+            </button>
+
+            <p class="auth-foot">Acesso protegido por Firebase Authentication & Cloud Firestore</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ INSTITUCIONAL GRADIENTE BORDÔ (#007C89 → #005F6B + SUB-BARRA #003F47 — PADRÃO UNYLEYA) -->
+    <footer class="uny-footer">
+      <div class="uny-footer-main">
+        <div class="uny-container uny-footer-grid">
+          <div class="uny-footer-col">
+            <h4>Institucional</h4>
+            <button type="button" class="uny-footer-link" data-portal-tab="home" data-scroll-to="inicio">Início</button>
+            <button type="button" class="uny-footer-link" data-portal-tab="aulas">As Aulas & Como Funciona</button>
+            <button type="button" class="uny-footer-link" data-portal-tab="home" data-scroll-to="edSobre">Sobre o Prof. Samuel</button>
+          </div>
+          <div class="uny-footer-col">
+            <h4>Cursos & Material</h4>
+            <button type="button" class="uny-footer-link" data-portal-tab="gravadas">Aulas Gravadas (2 min grátis)</button>
+            <button type="button" class="uny-footer-link" data-portal-tab="apoio">Planos de Aula (Aluno & Professor)</button>
+            <button type="button" class="uny-footer-link" data-portal-tab="apoio">Dúvidas Frequentes (FAQ)</button>
+          </div>
+          <div class="uny-footer-col">
+            <h4>Matrícula & Contato</h4>
+            <button type="button" class="uny-footer-link" data-portal-tab="matricula">Fazer Matrícula Online</button>
+            <button type="button" class="uny-footer-link" data-portal-tab="agendar">Sugerir Horário de Aula</button>
+            <a id="footerEmailLink" class="uny-footer-link" href="mailto:alemanyjrsamuel@gmail.com">alemanyjrsamuel@gmail.com</a>
+            <span id="footerWhatsappWrap">
+              <a id="footerWhatsappLink" class="uny-footer-link uny-footer-wa" href="https://wa.me/5521969311592" target="_blank" rel="noopener noreferrer" data-whatsapp-cta>
+                <span id="footerWhatsappNumber">WhatsApp: (21) 96931-1592</span>
+              </a>
+            </span>
+          </div>
+          <div class="uny-footer-col">
+            <h4>Transparência & LGPD</h4>
+            <button type="button" class="uny-footer-link" data-legal-doc="privacy">Política de Privacidade (LGPD)</button>
+            <button type="button" class="uny-footer-link" data-legal-doc="terms">Termos de Uso</button>
+            <button type="button" class="uny-footer-link" data-legal-doc="refund">Cancelamento e Reembolso</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="uny-footer-bottom">
+        <div class="uny-container uny-footer-bottom-inner">
+          <strong id="footerLegalName">SAlemanyReyes — Ensino de Idiomas Online</strong>
+          <p id="footerCnpjLine">Prof. Samuel Alemany Reyes • Nativo Americano residente no Brasil • Inglês e Espanhol 100% Online</p>
+          <p class="uny-footer-cnpj">
+            CNPJ: <strong id="footerContactCnpj">66.454.598/0001-05</strong>
+            • E-mail: <a id="footerBottomEmailLink" href="mailto:alemanyjrsamuel@gmail.com" style="color:#ffffff; font-weight:700; text-decoration:underline;">alemanyjrsamuel@gmail.com</a>
+            • Todos os direitos reservados
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Aba Lateral Flutuante Mobile Laranja (Idêntica à aba "SAIBA MAIS" da referência) -->
+    <button type="button" class="uny-mob-side-tab" data-portal-tab="matricula" aria-label="Abrir página de matrícula">
+      MATRÍCULA
+    </button>
+
+    <!-- Botão Flutuante Circular de WhatsApp (#00C800 — Padrão Unyleya) -->
+    <a href="https://wa.me/5521969311592" target="_blank" rel="noopener noreferrer" class="uny-wa-fab" data-whatsapp-cta aria-label="Falar com a SAlemanyReyes pelo WhatsApp" title="Falar no WhatsApp">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.44 9.87-9.9 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    </a>
+
+    <!-- Barra Inferior Mobile (Portal Público — sem botão Admin) -->
+    <nav class="mobile-bottom-nav portal-bottom-nav" aria-label="Menu mobile do site">
+      <button type="button" class="mob-nav-btn active" data-portal-tab="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Início</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-portal-tab="gravadas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>Gravadas</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-portal-tab="apoio">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Apoio</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-portal-tab="matricula">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Matrícula</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-portal-tab="agendar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m10 15 2 2 4-4"/></svg>
+        <span>Agendar</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       PAINEL ADMINISTRATIVO SAlemanyReyes
+       ========================================================= -->
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5"></circle>
+              <path d="M2.5 12h19"></path>
+              <path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">SAlemanyReyes</span>
+            <span class="brand-sub">Escola de Idiomas</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Fechar menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Visão Geral</span>
+        </button>
+        <button class="nav-item" data-view="schedule">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m10 15 2 2 4-4"/></svg>
+          <span>Videoaulas</span>
+          <span class="nav-badge" id="navLessonsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="teachers">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Professores</span>
+          <span class="nav-badge" id="navTeachersCount">0</span>
+        </button>
+        <button class="nav-item" data-view="students">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Alunos</span>
+          <span class="nav-badge" id="navStudentsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="enrollments">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Matrículas & Planos</span>
+          <span class="nav-badge" id="navEnrollmentsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="admins">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Administradores</span>
+          <span class="nav-badge" id="navAdminsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="logs">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Log de Acesso</span>
+          <span class="nav-badge" id="navLogsCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="font-size-control" role="group" aria-label="Tamanho da fonte">
+          <button type="button" class="font-size-btn" data-font-action="dec" title="Diminuir fonte">A−</button>
+          <button type="button" class="font-size-reset" data-font-action="reset" title="Tamanho padrão da fonte">100%</button>
+          <button type="button" class="font-size-btn" data-font-action="inc" title="Aumentar fonte">A+</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-full btn-sm contrast-toggle-btn" data-toggle-contrast aria-pressed="false">
+          ◐ Alto Contraste
+        </button>
+        <button type="button" class="btn btn-secondary btn-full btn-sm" id="sidebarLessonPlanBtn">
+          📘 Plano de Aula (Professor)
+        </button>
+        <button type="button" class="btn btn-secondary btn-full btn-sm" id="openPublicPortalBtn">
+          🌐 Ver Site Público (Matrícula / Aluno)
+        </button>
+        <button type="button" class="btn btn-ghost btn-full btn-sm device-toggle-btn" data-toggle-device-mode>
+          📱 Versão Mobile
+        </button>
+        <div class="sidebar-cta">
+          <p class="sidebar-cta-title">Nova Videoaula</p>
+          <p class="sidebar-cta-desc">Agende rapidamente com detecção automática de conflitos.</p>
+          <button class="btn btn-primary btn-full" id="sidebarQuickScheduleBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            Agendar Aula
+          </button>
+        </div>
+        <div class="auth-user-pill hidden" id="authUserPill">
+          <div class="auth-user-info">
+            <strong id="authUserName">Admin</strong>
+            <span id="authUserEmail">admin@gmail.com</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="signOutBtn" type="button" title="Sair da conta">Sair</button>
+        </div>
+        <div class="connection-pill" id="connectionPill">
+          <span class="status-dot"></span>
+          <span id="connectionLabel">Conectando...</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Área Principal -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Abrir menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Visão Geral</h1>
+            <p class="page-subtitle" id="pageSubtitle">Acompanhe professores, alunos e videoaulas em tempo real</p>
+          </div>
+        </div>
+        <div class="topbar-actions" id="topbarActions">
+          <button class="btn btn-secondary" id="topbarAddStudentBtn">+ Aluno</button>
+          <button class="btn btn-secondary" id="topbarAddTeacherBtn">+ Professor</button>
+          <button class="btn btn-primary" id="topbarAddLessonBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+            Agendar Videoaula
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent"></main>
+    </div>
+
+    <!-- Barra Inferior Mobile (Painel Administrativo) -->
+    <nav class="mobile-bottom-nav admin-bottom-nav" aria-label="Menu mobile administrativo">
+      <button type="button" class="mob-nav-btn active" data-view="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>Início</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-view="schedule">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Aulas</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-view="students">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span>Alunos</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-view="enrollments">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Planos</span>
+      </button>
+      <button type="button" class="mob-nav-btn" id="mobMoreMenuBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Mais</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Genérico (Cadastro/Edição) -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle">Título</h2>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+        </div>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Fechar modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Sala de Videoaula Integrada -->
+  <div class="video-room-overlay hidden" id="videoRoomOverlay" role="dialog" aria-modal="true" aria-label="Sala de Videoaula">
+    <div class="video-room-shell">
+      <header class="vr-header">
+        <div class="vr-header-info">
+          <span class="vr-live-pill"><span class="pulse-dot"></span> AO VIVO</span>
+          <div>
+            <h2 class="vr-title" id="vrTitle">Videoaula</h2>
+            <p class="vr-meta" id="vrMeta">Professor • Aluno • Idioma</p>
+          </div>
+        </div>
+        <div class="vr-header-right">
+          <div class="vr-timer" id="vrTimer">00:00</div>
+          <span class="vr-room-code" id="vrRoomCode">SR-0000</span>
+          <a class="btn btn-vr-jitsi" id="vrJitsiLink" href="#" target="_blank" rel="noopener noreferrer" title="Abrir videochamada real multi-dispositivo via Jitsi Meet">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Abrir Link Externo
+          </a>
+        </div>
+      </header>
+
+      <div class="vr-body">
+        <section class="vr-stage">
+          <div class="vr-main-feed" id="vrMainFeed">
+            <video id="vrScreenVideo" class="vr-video hidden" autoplay playsinline></video>
+            <div class="vr-remote-placeholder" id="vrRemotePlaceholder">
+              <div class="vr-remote-avatar" id="vrRemoteAvatar">CA</div>
+              <h3 id="vrRemoteName">Professor(a)</h3>
+              <p id="vrRemoteStatus">Conectado na sala de idiomas • Áudio HD pronto</p>
+              <div class="vr-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="vr-hand-banner hidden" id="vrHandBanner">Mão levantada na sala</div>
+            <div class="vr-self-pip" id="vrSelfPip">
+              <video id="vrLocalVideo" class="vr-video hidden" autoplay playsinline muted></video>
+              <div class="vr-pip-placeholder" id="vrPipPlaceholder">
+                <div class="vr-pip-avatar" id="vrSelfAvatar">VC</div>
+                <span>Você (Câmera desligada)</span>
+              </div>
+              <div class="vr-pip-label" id="vrSelfLabel">Você</div>
+            </div>
+          </div>
+
+          <div class="vr-controls">
+            <button class="vr-ctrl-btn" id="vrToggleMicBtn" title="Ativar/Desativar Microfone">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <span>Microfone</span>
+            </button>
+            <button class="vr-ctrl-btn" id="vrToggleCamBtn" title="Ligar/Desligar Câmera">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+              <span>Câmera</span>
+            </button>
+            <button class="vr-ctrl-btn" id="vrShareScreenBtn" title="Compartilhar Tela">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span>Tela</span>
+            </button>
+            <button class="vr-ctrl-btn" id="vrHandBtn" title="Levantar a Mão">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+              <span>Mão</span>
+            </button>
+            <button class="vr-ctrl-btn vr-ctrl-success" id="vrFinishLessonBtn" title="Encerrar e marcar aula como concluída">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Concluir Aula</span>
+            </button>
+            <button class="vr-ctrl-btn vr-ctrl-danger" id="vrLeaveBtn" title="Sair da sala">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Sair</span>
+            </button>
+          </div>
+        </section>
+
+        <aside class="vr-sidebar">
+          <div class="vr-tabs">
+            <button class="vr-tab active" data-vr-tab="vocab">Quadro & Vocabulário</button>
+            <button class="vr-tab" data-vr-tab="chat">Chat da Aula</button>
+          </div>
+          <div class="vr-panel" id="vrPanelVocab">
+            <div class="vr-section">
+              <label class="vr-label" for="vrNotesInput">Anotações & Feedback da Aula</label>
+              <textarea id="vrNotesInput" class="vr-textarea" rows="4" placeholder="Registre pontos fortes, correções e tarefa de casa..."></textarea>
+            </div>
+            <div class="vr-section">
+              <label class="vr-label" for="vrVocabInput">Vocabulário & Expressões</label>
+              <form class="vr-inline-form" id="vrVocabForm">
+                <input type="text" id="vrVocabInput" class="vr-input" placeholder="Ex: Break the ice — Quebrar o gelo" />
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </form>
+              <ul class="vr-vocab-list" id="vrVocabList"></ul>
+            </div>
+            <button class="btn btn-primary btn-full" id="vrSaveNotesBtn">Salvar Anotações na Aula</button>
+          </div>
+          <div class="vr-panel hidden" id="vrPanelChat">
+            <div class="vr-chat-messages" id="vrChatMessages"></div>
+            <form class="vr-inline-form vr-chat-form" id="vrChatForm">
+              <input type="text" id="vrChatInput" class="vr-input" placeholder="Escreva uma mensagem na aula..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Player de Prévia de Aula (Bloqueio Automático em 2 minutos) -->
+  <div class="modal-overlay hidden" id="previewPlayerOverlay" role="dialog" aria-modal="true" aria-labelledby="previewPlayerTitle">
+    <div class="modal-card preview-player-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="previewPlayerTitle">Prévia de Aula</h2>
+          <p class="modal-subtitle" id="previewPlayerMeta">Inglês • Degustação gratuita de 2 minutos</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="preview-countdown-pill" id="previewCountdownPill">⏱ 02:00 restantes</span>
+          <button class="icon-btn" id="closePreviewPlayerBtn" aria-label="Fechar prévia">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding:16px 20px 22px;">
+        <div class="preview-stage" id="previewStage">
+          <div id="previewVideoMount" class="preview-video-mount"></div>
+          <div id="previewYtShield" class="preview-yt-shield hidden" role="button" tabindex="0" aria-label="Pausar ou reproduzir vídeo dentro da plataforma"></div>
+          <div id="previewLockedWall" class="preview-locked-wall hidden">
+            <div class="preview-lock-icon" aria-hidden="true">🔒</div>
+            <h3>Seus 2 minutos de degustação gratuita terminaram</h3>
+            <p>Gostou da didática do Prof. Samuel Alemany Reyes? Matricule-se para participar das aulas ao vivo de 1 hora e ter acesso completo ao conteúdo.</p>
+            <div class="preview-lock-actions">
+              <button type="button" class="ed-btn-solid" id="previewUnlockEnrollBtn">Ver planos e matricular →</button>
+              <button type="button" class="ed-btn-outline" id="previewUnlockScheduleBtn" style="border-color:#ffffff; color:#ffffff;">Sugerir horário de aula</button>
+            </div>
+          </div>
+        </div>
+        <div id="previewCustomControls" class="preview-custom-controls hidden">
+          <button type="button" class="preview-ctrl-btn" id="previewYtPlayPauseBtn">⏸ Pausar</button>
+          <div class="preview-yt-progress-wrap">
+            <div class="preview-yt-progress-track">
+              <div class="preview-yt-progress-fill" id="previewYtProgressFill" style="width:0%;"></div>
+            </div>
+            <span class="preview-yt-time" id="previewYtTimeLabel">00:00 / 02:00</span>
+          </div>
+          <button type="button" class="preview-ctrl-btn preview-ctrl-sec" id="previewYtMuteBtn">🔊 Som</button>
+        </div>
+        <p class="ed-micro" id="previewPlayerDesc" style="margin-top:12px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="pix.js?v=29"></script>
+  <script type="module" src="firebase-client.js?v=37"></script>
+  <script src="api.js?v=37"></script>
+  <script src="videoRoom.js?v=29"></script>
+  <script src="lessonPlans.js?v=29"></script>
+  <script src="receipt.js?v=37"></script>
+  <script src="portal.js?v=36"></script>
+  <script src="app.js?v=37"></script>
+</body>
+</html>

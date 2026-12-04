@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio — SAlemanyReyes Plataforma de Idiomas | Renato Silva Pereira</title>
+  <meta name="description" content="Estudo de caso e portfólio técnico da plataforma full-stack SAlemanyReyes: EdTech de Inglês e Espanhol com Firebase, PIX EMVCo, PDF/JPEG nativo e Automação." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal-dark: #003F47;
+      --teal-main: #007C89;
+      --teal-mid: #0097A7;
+      --teal-bright: #00B8C5;
+      --orange-1: #F07E26;
+      --orange-2: #F95F00;
+      --bg: #F4F8F9;
+      --surface: #FFFFFF;
+      --text: #102027;
+      --muted: #4A6068;
+      --border: #D9E6EA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--teal-bright);
+    }
+    .topbar-inner {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--teal-dark); font-weight: 800; font-size: 0.98rem; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-main), var(--teal-bright));
+      color: #fff; display: grid; place-items: center; font-size: 0.85rem; font-weight: 800;
+    }
+    .nav { display: flex; align-items: center; gap: 18px; }
+    .nav a { text-decoration: none; color: var(--muted); font-size: 0.82rem; font-weight: 700; transition: color 0.15s; }
+    .nav a:hover { color: var(--teal-main); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px; font-weight: 800; font-size: 0.82rem;
+      text-decoration: none; border: none; cursor: pointer; transition: transform 0.15s, filter 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-orange { background: linear-gradient(90deg, var(--orange-1), var(--orange-2)); color: #fff; box-shadow: 0 10px 24px -8px rgba(249, 95, 0, 0.55); }
+    .btn-outline-white { background: rgba(255,255,255,0.14); color: #fff; border: 1.5px solid rgba(255,255,255,0.65); }
+    .btn-teal { background: var(--teal-main); color: #fff; }
+    .btn-sm { padding: 8px 16px; font-size: 0.76rem; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(249, 95, 0, 0.24) 0%, transparent 45%),
+        linear-gradient(118deg, #003F47 0%, #007C89 52%, #00B4C6 100%);
+      color: #fff; padding: 64px 0 88px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 2.35rem; line-height: 1.15; font-weight: 800; margin-bottom: 16px; }
+    .hero p { font-size: 0.98rem; color: rgba(255,255,255,0.92); max-width: 590px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-preview {
+      border-radius: 20px; overflow: hidden; border: 3px solid rgba(255,255,255,0.45);
+      box-shadow: 0 24px 50px rgba(0, 26, 30, 0.42); background: #fff;
+    }
+    .hero-preview img { width: 100%; display: block; }
+
+    /* Metrics strip */
+    .metrics-wrap { margin-top: -42px; position: relative; z-index: 10; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .metric-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px 18px; box-shadow: 0 12px 30px rgba(0, 63, 71, 0.08); text-align: center;
+    }
+    .metric-val { font-size: 1.55rem; font-weight: 800; color: var(--teal-main); }
+    .metric-lbl { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 4px; }
+
+    /* Sections */
+    section.block { padding: 64px 0; }
+    .sec-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; color: var(--teal-main); text-transform: uppercase; margin-bottom: 6px; display: block; }
+    .sec-title { font-size: 1.75rem; font-weight: 800; color: var(--teal-dark); margin-bottom: 12px; }
+    .sec-lead { font-size: 0.94rem; color: var(--muted); max-width: 720px; margin-bottom: 32px; }
+
+    /* Cards grid */
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; box-shadow: 0 8px 22px rgba(0, 63, 71, 0.05);
+    }
+    .card-ico {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #ECFEFF; color: var(--teal-main); border: 1px solid #A5F3FC;
+      display: grid; place-items: center; font-size: 1.25rem; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1rem; font-weight: 800; color: var(--teal-dark); margin-bottom: 8px; }
+    .card p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .shot-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0, 63, 71, 0.08);
+    }
+    .shot-frame { background: #E9F2F4; padding: 14px; display: flex; justify-content: center; align-items: center; min-height: 290px; }
+    .shot-frame img { max-width: 100%; max-height: 360px; border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,0.14); cursor: zoom-in; }
+    .shot-meta { padding: 16px 18px; }
+    .shot-meta strong { display: block; font-size: 0.92rem; color: var(--teal-dark); margin-bottom: 4px; }
+    .shot-meta span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Tech Stack Pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      background: #fff; border: 1.5px solid #A5F3FC; color: var(--teal-dark);
+      padding: 8px 15px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--teal-dark); color: rgba(255,255,255,0.88);
+      border-top: 3px solid var(--teal-bright); padding: 40px 0; text-align: center; font-size: 0.84rem;
+    }
+    footer a { color: #67E8F9; font-weight: 700; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0, 20, 24, 0.86); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96%; max-height: 92vh; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .cards-3, .gallery-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav { display: none; }
+      .hero h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-badge">SR</span>
+        <span>Portfólio · SAlemanyReyes</span>
+      </a>
+      <nav class="nav">
+        <a href="#engenharia">Engenharia</a>
+        <a href="#galeria">Telas Reais</a>
+        <a href="#arquitetura">Segurança &amp; Stack</a>
+      </nav>
+      <div style="display:flex; gap:8px;">
+        <a href="https://github.com/renaton2trt-hash/Escola-de-Idiomas-Virtual" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm">GitHub</a>
+        <a href="https://salemanyreyes-idiomas.web.app" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-sm">Abrir Site ao Vivo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">ESTUDO DE CASO · FULL-STACK EDTECH · v1.37.0</span>
+        <h1>SAlemanyReyes — Plataforma de Ensino de Idiomas Online</h1>
+        <p>
+          Aplicação web completa em produção desenvolvida por <strong>Renato Silva Pereira</strong>: portal institucional responsivo, busca inteligente, degustação de aulas no YouTube travada em 2 minutos, pagamento PIX padrão Banco Central com trava SHA-256, emissão nativa de comprovantes em <strong>PDF binário e JPEG</strong> e automação de envio pós-pagamento com custo zero de servidor.
+        </p>
+        <div class="hero-actions">
+          <a href="https://salemanyreyes-idiomas.web.app" target="_blank" rel="noopener noreferrer" class="btn btn-orange">🚀 Ver Plataforma em Produção</a>
+          <a href="https://github.com/renaton2trt-hash/Escola-de-Idiomas-Virtual" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">💻 Código-Fonte no GitHub</a>
+        </div>
+      </div>
+      <div class="hero-preview">
+        <img src="./screenshots/portfolio_home_desktop.png" alt="Tela inicial da plataforma SAlemanyReyes em produção" />
+      </div>
+    </div>
+  </section>
+
+  <div class="container metrics-wrap">
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">R$ 0/mês</div>
+        <div class="metric-lbl">Infraestrutura Serverless (Firebase + Apps Script)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">0 deps</div>
+        <div class="metric-lbl">PDF 1.4, PIX CRC-16 e Backend Node sem libs externas</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">WCAG AAA</div>
+        <div class="metric-lbl">Alto Contraste + Controle de Fonte + Mobile PWA</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">LGPD + RBAC</div>
+        <div class="metric-lbl">Zero PII público + Logs imutáveis + Trava SHA-256</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="engenharia">
+    <div class="container">
+      <span class="sec-kicker">DESTAQUES DE ENGENHARIA</span>
+      <h2 class="sec-title">Soluções técnicas construídas do zero</h2>
+      <p class="sec-lead">Cada módulo foi desenhado para máxima performance, segurança real em Cloud Firestore e autonomia total do professor — sem depender de serviços pagos de terceiros.</p>
+
+      <div class="cards-3">
+        <article class="card">
+          <div class="card-ico">💳</div>
+          <h3>PIX EMVCo + Anti-Duplicidade</h3>
+          <p>Normalização automática DICT (+55, CPF/CNPJ, e-mail, EVP), cálculo CRC16-CCITT e bloqueio em 3 camadas incluindo lock imutável <code>payment_locks/{sha256}</code> no Firestore.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">🧾</div>
+          <h3>PDF Binário 1.4 &amp; JPEG Nativos</h3>
+          <p>Canvas HTML5 em alta resolução (1200×1480px) empacotado em um arquivo <code>%PDF-1.4</code> válido (<code>/DCTDecode</code>) em JavaScript puro, com código de autenticação digital.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">⚡</div>
+          <h3>Automação E-mail + WhatsApp API</h3>
+          <p>Ao confirmar o pagamento no painel privado, o webhook Google Apps Script dispara automaticamente e-mail HTML com PDF e JPEG anexados (e suporte opcional a Meta/Evolution/Z-API).</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">▶️</div>
+          <h3>YouTube Embutido (Trava 2 min)</h3>
+          <p>Integração com YouTube IFrame Player API (<code>youtube-nocookie.com</code>), escudo transparente anti-saída, controles próprios e corte automático após 120 segundos de degustação.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">📅</div>
+          <h3>Agendamento Sem Conflitos</h3>
+          <p>Motor em tempo real que consome projeções públicas livres de PII (<code>public_teachers</code> e <code>busy_slots</code>) e sugere até 8 horários alternativos livres em caso de conflito.</p>
+        </article>
+        <article class="card">
+          <div class="card-ico">🎥</div>
+          <h3>Sala WebRTC + Planos de Aula</h3>
+          <p>Videochamada integrada com compartilhamento de tela, chat, quadro de vocabulário persistido e roteiros pedagógicos (Aluno &amp; Professor) exportáveis em PDF.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="galeria" style="background:#FFFFFF; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <span class="sec-kicker">TELAS REAIS EM PRODUÇÃO</span>
+      <h2 class="sec-title">Interface Desktop &amp; Mobile</h2>
+      <p class="sec-lead">Clique em qualquer imagem para ampliar em tela cheia.</p>
+
+      <div class="gallery-grid">
+        <figure class="shot-card">
+          <div class="shot-frame"><img src="./screenshots/portfolio_home_desktop.png" alt="Home Desktop SAlemanyReyes" data-zoom /></div>
+          <figcaption class="shot-meta">
+            <strong>Portal Público — Hero, Big Numbers &amp; Busca Inteligente</strong>
+            <span>Identidade Azul Turquesa + Laranja CTA, Card Sticky lateral e barra de pesquisa sem acentos em tempo real.</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame"><img src="./screenshots/portfolio_planos_desktop.png" alt="Planos e Diferenciais Desktop" data-zoom /></div>
+          <figcaption class="shot-meta">
+            <strong>Planos Dinâmicos do Firestore &amp; Vitrine de Diferenciais</strong>
+            <span>Cards sincronizados em tempo real, vitrine de prévia em vídeo e seção institucional do Prof. Samuel.</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame"><img src="./screenshots/portfolio_comprovante_desktop.png" alt="Comprovante Oficial PDF e JPEG" data-zoom /></div>
+          <figcaption class="shot-meta">
+            <strong>Comprovante Oficial de Matrícula (PDF + JPEG + WhatsApp/E-mail)</strong>
+            <span>Geração automática com tipo de plano, valor pago, autenticação digital, download direto e disparo por automação.</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame"><img src="./screenshots/portfolio_home_mobile.png" alt="Versão Mobile App SAlemanyReyes" data-zoom /></div>
+          <figcaption class="shot-meta">
+            <strong>Experiência Mobile / PWA (390px, Zero Overflow)</strong>
+            <span>Barras superior e inferior em Azul Turquesa, menu drawer, botão WhatsApp radar e navegação por toque.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="arquitetura">
+    <div class="container">
+      <span class="sec-kicker">STACK &amp; SEGURANÇA</span>
+      <h2 class="sec-title">Tecnologias utilizadas</h2>
+      <p class="sec-lead">Arquitetura enxuta, auditável e preparada para escalar na nuvem Google com regras rigorosas de acesso no Firestore.</p>
+      <div class="pills">
+        <span class="pill">HTML5 Semântico + Schema.org</span>
+        <span class="pill">CSS3 Design System + WCAG AAA</span>
+        <span class="pill">JavaScript ES2022 (Vanilla)</span>
+        <span class="pill">Firebase Hosting &amp; Auth</span>
+        <span class="pill">Cloud Firestore (Tempo Real)</span>
+        <span class="pill">Firestore Security Rules (RBAC)</span>
+        <span class="pill">Node.js Nativo (Fallback Local)</span>
+        <span class="pill">PIX EMVCo / CRC16-CCITT</span>
+        <span class="pill">Canvas API + Gerador PDF 1.4</span>
+        <span class="pill">YouTube IFrame Player API</span>
+        <span class="pill">WebRTC (Vídeo + Tela)</span>
+        <span class="pill">Google Apps Script (Automação)</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Renato Silva Pereira</strong> — Desenvolvimento &amp; Arquitetura Full-Stack</p>
+      <p style="margin-top:6px;">
+        <a href="https://github.com/renaton2trt-hash" target="_blank" rel="noopener noreferrer">github.com/renaton2trt-hash</a>
+        &nbsp;•&nbsp;
+        <a href="https://salemanyreyes-idiomas.web.app" target="_blank" rel="noopener noreferrer">salemanyreyes-idiomas.web.app</a>
+        &nbsp;•&nbsp;
+        <a href="mailto:renato.n2.trt@gmail.com">renato.n2.trt@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="Visualização ampliada" /></div>
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('[data-zoom]').forEach((img) => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Dados locais e banco de desenvolvimento (nunca enviar dados reais/PII para o GitHub)
+data/
+*.db
+*.sqlite
+
+# Cache e logs do Firebase CLI
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Dependências e variáveis de ambiente
+node_modules/
+.env
+.env.*
+
+# Arquivos temporários de sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+SAlemanyReyes_GitHub_Portfolio.zip
+Curso de Idiomas Virtual/

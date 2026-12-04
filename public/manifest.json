@@ -1,0 +1,18 @@
+{
+  "name": "SAlemanyReyes — Escola de Idiomas",
+  "short_name": "SAlemanyReyes",
+  "description": "Plataforma de curso de idiomas: matrícula online, agendamento inteligente de videoaulas e gestão escolar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#4f46e5",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

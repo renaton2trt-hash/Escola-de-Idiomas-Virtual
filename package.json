@@ -1,0 +1,42 @@
+{
+  "name": "salemanyreyes-idiomas",
+  "version": "1.37.0",
+  "description": "Plataforma full-stack de ensino de idiomas online (Inglês e Espanhol) com portal público multi-página, busca inteligente, player YouTube embutido (degustação 2 min), PIX Banco Central com trava anti-duplicidade SHA-256, gerador nativo de comprovantes PDF/JPEG, automação de envio por E-mail/WhatsApp, agendamento sem conflitos, sala WebRTC e painel administrativo Firebase.",
+  "author": "Renato Silva Pereira <renato.n2.trt@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://salemanyreyes-idiomas.web.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/renaton2trt-hash/Escola-de-Idiomas-Virtual.git"
+  },
+  "bugs": {
+    "url": "https://github.com/renaton2trt-hash/Escola-de-Idiomas-Virtual/issues"
+  },
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/api.js && node --check public/pix.js && node --check public/lessonPlans.js && node --check public/receipt.js && node --check public/portal.js && node --check public/app.js",
+    "deploy:firebase": "firebase deploy --only firestore,hosting --project salemanyreyes-idiomas",
+    "publish:github": "node publicar_github.mjs"
+  },
+  "keywords": [
+    "portfolio",
+    "edtech",
+    "idiomas",
+    "ingles",
+    "espanhol",
+    "ead",
+    "firebase",
+    "firestore",
+    "pix-emvco",
+    "pdf-generator",
+    "webrtc",
+    "google-apps-script",
+    "wcag-aaa",
+    "lgpd",
+    "salemanyreyes"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
