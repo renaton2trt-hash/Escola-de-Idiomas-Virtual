@@ -170,6 +170,6 @@ npm start
 
 ## 👨‍💻 Autor & Créditos
 
-- **Arquitetura, Design & Desenvolvimento Full-Stack:** **Renato Silva Pereira** — [`@renaton2trt-hash`](https://github.com/renaton2trt-hash) · `renato.n2.trt@gmail.com`
+- **Arquitetura, Design & Desenvolvimento Full-Stack:** **Renato Silva Pereira** — [`@renaton2trt-hash`](https://github.com/renaton2trt-hash) · [Portfólio](https://renaton2trt-hash.github.io/Portfolio-PRINCIPAL/) · [LinkedIn](https://www.linkedin.com/in/renato-silva-pereira-analisededados) · `renato.n2.trt@gmail.com`
 - **Cliente / Coordenação Pedagógica:** **Prof. Samuel Alemany Reyes** — SAlemanyReyes Ensino de Idiomas Online (CNPJ `66.454.598/0001-05`)
 - **Licença:** [MIT](./LICENSE)
